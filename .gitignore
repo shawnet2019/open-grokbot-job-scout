@@ -50,3 +50,4 @@ Thumbs.db
 postgres_data/
 redis_data/
 minio_data/
+*:Zone.Identifier

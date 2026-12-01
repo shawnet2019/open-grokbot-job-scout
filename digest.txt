@@ -1,0 +1,5028 @@
+Directory structure:
+└── Grok_Scout/
+    ├── README.md
+    ├── README.md:Zone.Identifier
+    ├── docker-compose.yml
+    ├── docker-compose.yml:Zone.Identifier
+    ├── LICENSE
+    ├── LICENSE:Zone.Identifier
+    ├── Makefile
+    ├── Makefile:Zone.Identifier
+    ├── .env.example
+    ├── .env.example:Zone.Identifier
+    ├── .gitignore:Zone.Identifier
+    ├── backend/
+    │   ├── alembic.ini
+    │   ├── alembic.ini:Zone.Identifier
+    │   ├── Dockerfile
+    │   ├── Dockerfile:Zone.Identifier
+    │   ├── pyproject.toml
+    │   ├── pyproject.toml:Zone.Identifier
+    │   ├── alembic/
+    │   │   ├── env.py
+    │   │   ├── env.py:Zone.Identifier
+    │   │   └── versions/
+    │   │       ├── .gitkeep
+    │   │       └── .gitkeep:Zone.Identifier
+    │   ├── app/
+    │   │   ├── __init__.py
+    │   │   ├── __init__.py:Zone.Identifier
+    │   │   ├── config.py
+    │   │   ├── config.py:Zone.Identifier
+    │   │   ├── main.py
+    │   │   ├── main.py:Zone.Identifier
+    │   │   ├── worker.py
+    │   │   ├── worker.py:Zone.Identifier
+    │   │   ├── api/
+    │   │   │   ├── __init__.py
+    │   │   │   ├── __init__.py:Zone.Identifier
+    │   │   │   ├── bots.py
+    │   │   │   ├── bots.py:Zone.Identifier
+    │   │   │   ├── conversations.py
+    │   │   │   ├── conversations.py:Zone.Identifier
+    │   │   │   ├── jobs.py
+    │   │   │   ├── jobs.py:Zone.Identifier
+    │   │   │   ├── messages.py
+    │   │   │   ├── messages.py:Zone.Identifier
+    │   │   │   ├── scouts.py
+    │   │   │   ├── scouts.py:Zone.Identifier
+    │   │   │   ├── websocket.py
+    │   │   │   └── websocket.py:Zone.Identifier
+    │   │   ├── db/
+    │   │   │   ├── __init__.py
+    │   │   │   ├── __init__.py:Zone.Identifier
+    │   │   │   ├── session.py
+    │   │   │   └── session.py:Zone.Identifier
+    │   │   ├── models/
+    │   │   │   ├── __init__.py
+    │   │   │   ├── __init__.py:Zone.Identifier
+    │   │   │   ├── bot.py
+    │   │   │   ├── bot.py:Zone.Identifier
+    │   │   │   ├── conversation.py
+    │   │   │   ├── conversation.py:Zone.Identifier
+    │   │   │   ├── job.py
+    │   │   │   ├── job.py:Zone.Identifier
+    │   │   │   ├── message.py
+    │   │   │   ├── message.py:Zone.Identifier
+    │   │   │   ├── task.py
+    │   │   │   └── task.py:Zone.Identifier
+    │   │   ├── schemas/
+    │   │   │   ├── __init__.py
+    │   │   │   ├── __init__.py:Zone.Identifier
+    │   │   │   ├── bot.py
+    │   │   │   ├── bot.py:Zone.Identifier
+    │   │   │   ├── conversation.py
+    │   │   │   ├── conversation.py:Zone.Identifier
+    │   │   │   ├── job.py
+    │   │   │   ├── job.py:Zone.Identifier
+    │   │   │   ├── message.py
+    │   │   │   ├── message.py:Zone.Identifier
+    │   │   │   ├── task.py
+    │   │   │   └── task.py:Zone.Identifier
+    │   │   └── services/
+    │   │       ├── __init__.py
+    │   │       ├── __init__.py:Zone.Identifier
+    │   │       ├── job_store.py
+    │   │       ├── job_store.py:Zone.Identifier
+    │   │       ├── llm_gateway.py
+    │   │       ├── llm_gateway.py:Zone.Identifier
+    │   │       ├── memory.py
+    │   │       ├── memory.py:Zone.Identifier
+    │   │       ├── orchestrator.py
+    │   │       ├── orchestrator.py:Zone.Identifier
+    │   │       ├── sandbox.py
+    │   │       ├── sandbox.py:Zone.Identifier
+    │   │       └── tools/
+    │   │           ├── __init__.py
+    │   │           ├── __init__.py:Zone.Identifier
+    │   │           ├── browser.py
+    │   │           ├── browser.py:Zone.Identifier
+    │   │           ├── filesystem.py
+    │   │           ├── filesystem.py:Zone.Identifier
+    │   │           ├── registry.py
+    │   │           ├── registry.py:Zone.Identifier
+    │   │           ├── shell.py
+    │   │           └── shell.py:Zone.Identifier
+    │   └── tests/
+    │       ├── __init__.py
+    │       └── __init__.py:Zone.Identifier
+    ├── frontend/
+    │   ├── Dockerfile
+    │   ├── Dockerfile:Zone.Identifier
+    │   ├── next-env.d.ts
+    │   ├── next-env.d.ts:Zone.Identifier
+    │   ├── next.config.mjs
+    │   ├── next.config.mjs:Zone.Identifier
+    │   ├── package-lock.json:Zone.Identifier
+    │   ├── package.json
+    │   ├── package.json:Zone.Identifier
+    │   ├── tsconfig.json
+    │   ├── tsconfig.json:Zone.Identifier
+    │   └── src/
+    │       ├── app/
+    │       │   ├── globals.css
+    │       │   ├── globals.css:Zone.Identifier
+    │       │   ├── layout.tsx
+    │       │   ├── layout.tsx:Zone.Identifier
+    │       │   ├── page.tsx
+    │       │   └── page.tsx:Zone.Identifier
+    │       ├── components/
+    │       │   ├── BotCreator.tsx
+    │       │   ├── BotCreator.tsx:Zone.Identifier
+    │       │   ├── BotRoster.tsx
+    │       │   ├── BotRoster.tsx:Zone.Identifier
+    │       │   ├── ChatPanel.tsx
+    │       │   ├── ChatPanel.tsx:Zone.Identifier
+    │       │   ├── MessageBubble.tsx
+    │       │   ├── MessageBubble.tsx:Zone.Identifier
+    │       │   ├── SettingsPanel.tsx
+    │       │   ├── SettingsPanel.tsx:Zone.Identifier
+    │       │   ├── TaskCard.tsx
+    │       │   └── TaskCard.tsx:Zone.Identifier
+    │       └── hooks/
+    │           ├── useBots.ts
+    │           ├── useBots.ts:Zone.Identifier
+    │           ├── useWebSocket.ts
+    │           └── useWebSocket.ts:Zone.Identifier
+    ├── sandbox/
+    │   ├── Dockerfile
+    │   └── Dockerfile:Zone.Identifier
+    └── .devcontainer/
+        ├── devcontainer.json
+        └── devcontainer.json:Zone.Identifier
+
+================================================
+FILE: README.md
+================================================
+# 🤖 Open GrokBot
+
+> **Your personal team of AI agents that work 24/7 — self-hosted, open-source, and free.**
+
+![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
+![Stars](https://img.shields.io/github/stars/ishandutta2007/open-grokbot?style=social)
+![Docker Pulls](https://img.shields.io/docker/pulls/ishandutta2007/open-grokbot)
+
+## What is Open GrokBot?
+
+Open GrokBot is an open-source, self-hosted alternative to x.ai's Grok Bot. It is a platform that gives you an always-on AI agent, ready to perform tasks for you 24/7. It provides a multi-agent environment where agents can collaborate, learn from your demonstrations, and complete end-to-end tasks in isolated sandbox environments.
+
+## Feature Comparison
+
+| Feature | Open GrokBot | Grok Bot (x.ai) |
+| :--- | :--- | :--- |
+| **Pricing** | Free (Bring your own API key / Local LLM) | Subscription |
+| **Hosting** | Self-Hosted / Private Cloud | Cloud (SaaS) |
+| **Data Privacy** | 100% Local / Private | Shared with Provider |
+| **Custom Agents** | Yes, full autonomy | Limited |
+| **Sandbox Execution**| Yes (Docker-in-Docker) | Yes |
+
+## ✨ Key Features
+
+1. 🖥️ **Always-On Cloud PC**: Your agents live in persistent environments, constantly working on tasks in the background.
+2. 🌐 **No-API UI Operation**: Agents can interact with graphical user interfaces using Playwright and headless browsers.
+3. 🤝 **Autonomous Multi-Agent Group Chats**: Agents can collaborate in groups to solve complex multi-step problems.
+4. 🎓 **Demonstration-Based Learning**: Teach your agents how to perform tasks by showing them, and they'll remember for next time.
+5. ✅ **End-to-End Task Completion**: From research to execution to reporting, agents handle the full lifecycle.
+
+## 🚀 Quick Start
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/ishandutta2007/open-grokbot.git
+   cd open-grokbot
+   ```
+
+2. **Configure environment variables**
+   ```bash
+   cp .env.example .env
+   # Edit .env with your preferred LLM API keys and secrets
+   ```
+
+3. **Start the platform**
+   ```bash
+   make up
+   # Or using docker compose directly: docker compose up -d
+   ```
+
+4. **Access the UI**
+   Open your browser and navigate to `http://localhost:3000`.
+
+## 🏗️ Architecture
+
+```mermaid
+graph TD
+    User([User]) --> Frontend[Next.js Frontend\nPort 3000]
+    Frontend --> Backend[FastAPI Backend\nPort 8000]
+    
+    Backend --> DB[(PostgreSQL 16\nState & Metadata)]
+    Backend --> Cache[(Redis 7\nPub/Sub & Task Queue)]
+    Backend --> Storage[(MinIO\nFile & Artifact Storage)]
+    
+    Backend --> DockerDaemon[Docker Daemon\nContainer Management]
+    DockerDaemon --> Sandbox1[Sandbox 1\nUbuntu Workspace]
+    DockerDaemon --> Sandbox2[Sandbox 2\nUbuntu Workspace]
+```
+
+## 🛠️ Tech Stack
+
+| Component | Technology |
+| :--- | :--- |
+| **Frontend** | Next.js, React, Vanilla CSS |
+| **Backend** | Python, FastAPI, SQLAlchemy |
+| **Database** | PostgreSQL 16 |
+| **Cache / Queue** | Redis 7 |
+| **Storage** | MinIO (S3 Compatible) |
+| **Sandbox** | Docker, Ubuntu 24.04, Playwright |
+
+## ⚙️ Configuration
+
+Configuration is managed via the `.env` file. See `.env.example` for all available options, including database credentials, LLM provider settings (OpenAI, Anthropic, Ollama, etc.), and application secrets.
+
+## 📚 API Documentation
+
+Once the backend is running, you can view the interactive API documentation at `http://localhost:8000/docs` (Swagger UI) or `http://localhost:8000/redoc`.
+
+## Persistent data-science job scout
+
+The MVP now includes a durable `jobs` table, a validated `save_job` agent tool, job listing endpoints, and an optional `scout-worker` Compose service. The worker invokes the existing agent loop on an interval; job results are persisted in PostgreSQL and deduplicated by canonical source URL.
+
+```bash
+# Build the sandbox image used by browser and shell tools
+make sandbox-build
+
+# Start the stack (SCOUT_ENABLED defaults to false)
+make up
+
+# Create the scout bot and its persistent conversation
+make bootstrap-scout
+
+# Enable unattended runs in .env, then restart the worker
+# SCOUT_ENABLED=true
+# SCOUT_INTERVAL_SECONDS=21600
+docker compose up -d scout-worker
+
+# Review saved jobs
+curl 'http://localhost:8000/api/jobs?skill=python&remote=true'
+```
+
+The scout is deliberately limited to public job pages. It must not log in, bypass CAPTCHAs, submit applications, or contact employers. The backend exposes `save_job` rather than unrestricted SQL so the model can only write validated job records.
+
+For GitHub Codespaces, open the repository as a Codespace. `.devcontainer/devcontainer.json` supplies the development container and forwards the backend, frontend, PostgreSQL, and Redis ports. Docker-in-Docker is included for local tool development; the full Compose deployment remains the recommended integration test.
+
+## 🤝 Contributing
+
+We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for details on how to set up the development environment, run tests, and submit pull requests.
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+---
+⭐️ **If you find this project useful, please consider giving it a star!**
+
+
+
+================================================
+FILE: README.md:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: docker-compose.yml
+================================================
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-grokbot}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-grokbot_secret}
+      POSTGRES_DB: ${POSTGRES_DB:-grokbot_db}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-grokbot} -d ${POSTGRES_DB:-grokbot_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - grokbot-net
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - grokbot-net
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - grokbot-net
+
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=${DATABASE_URL:-postgresql://grokbot:grokbot_secret@postgres:5432/grokbot_db}
+      - REDIS_URL=${REDIS_URL:-redis://redis:6379/0}
+      - MINIO_ENDPOINT=${MINIO_ENDPOINT:-http://minio:9000}
+      - MINIO_ROOT_USER=${MINIO_ROOT_USER:-minioadmin}
+      - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD:-minioadmin}
+      - LLM_PROVIDER=${LLM_PROVIDER:-openai}
+      - LLM_API_KEY=${LLM_API_KEY}
+      - LLM_MODEL=${LLM_MODEL:-gpt-4o}
+      - SANDBOX_IMAGE=${SANDBOX_IMAGE:-open-grokbot-sandbox:latest}
+      - SECRET_KEY=${SECRET_KEY:-super-secret-key-change-in-production}
+      - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:3000}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+    networks:
+      - grokbot-net
+
+  scout-worker:
+    build:
+      context: ./backend
+    command: ["python", "-m", "app.worker"]
+    environment:
+      - DATABASE_URL=${DATABASE_URL:-postgresql://grokbot:grokbot_secret@postgres:5432/grokbot_db}
+      - REDIS_URL=${REDIS_URL:-redis://redis:6379/0}
+      - LLM_PROVIDER=${LLM_PROVIDER:-openai}
+      - LLM_API_KEY=${LLM_API_KEY}
+      - LLM_MODEL=${LLM_MODEL:-gpt-4o-mini}
+      - SANDBOX_IMAGE=${SANDBOX_IMAGE:-open-grokbot-sandbox:latest}
+      - SCOUT_ENABLED=${SCOUT_ENABLED:-false}
+      - SCOUT_INTERVAL_SECONDS=${SCOUT_INTERVAL_SECONDS:-21600}
+      - SCOUT_BOT_NAME=${SCOUT_BOT_NAME:-Data Science Job Scout}
+      - SCOUT_PROMPT=${SCOUT_PROMPT:-Scout approved public job sources for data science, machine learning, and analytics roles.}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+    networks:
+      - grokbot-net
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - grokbot-net
+
+volumes:
+  postgres_data:
+  redis_data:
+  minio_data:
+
+networks:
+  grokbot-net:
+    driver: bridge
+
+
+
+================================================
+FILE: docker-compose.yml:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: LICENSE
+================================================
+MIT License
+
+Copyright (c) 2026 Open GrokBot Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+
+================================================
+FILE: LICENSE:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: Makefile
+================================================
+.PHONY: up down build logs reset backend-shell migrate sandbox-build scout-logs bootstrap-scout
+
+up:
+	docker compose up -d
+
+down:
+	docker compose down
+
+build:
+	docker compose build
+
+logs:
+	docker compose logs -f
+
+reset:
+	docker compose down -v
+	docker compose up -d
+
+backend-shell:
+	docker compose exec backend bash
+
+migrate:
+	docker compose exec backend alembic upgrade head
+
+sandbox-build:
+	docker build -t open-grokbot-sandbox:latest ./sandbox
+
+scout-logs:
+	docker compose logs -f scout-worker
+
+bootstrap-scout:
+	curl -X POST http://localhost:8000/api/scouts/bootstrap
+
+
+
+================================================
+FILE: Makefile:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: .env.example
+================================================
+# Application Settings
+SECRET_KEY=super-secret-key-change-in-production
+CORS_ORIGINS=http://localhost:3000
+LOG_LEVEL=INFO
+
+# Database (PostgreSQL)
+POSTGRES_USER=grokbot
+POSTGRES_PASSWORD=grokbot_secret
+POSTGRES_DB=grokbot_db
+DATABASE_URL=postgresql://grokbot:grokbot_secret@postgres:5432/grokbot_db
+
+# Redis
+REDIS_URL=redis://redis:6379/0
+
+# MinIO (S3 Compatible Storage)
+MINIO_ROOT_USER=minioadmin
+MINIO_ROOT_PASSWORD=minioadmin
+MINIO_ENDPOINT=http://minio:9000
+
+# LLM Configuration
+# Choose your provider: openai, anthropic, ollama, etc.
+LLM_PROVIDER=openai
+# LLM_API_KEY=sk-your-api-key-here
+LLM_MODEL=gpt-4o
+# LLM_PROVIDER=anthropic
+# LLM_API_KEY=sk-ant-your-api-key-here
+# LLM_MODEL=claude-3-5-sonnet-20240620
+# LLM_PROVIDER=ollama
+# LLM_MODEL=llama3:8b
+# LLM_API_BASE=http://host.docker.internal:11434
+
+# Sandbox Configuration
+SANDBOX_IMAGE=open-grokbot-sandbox:latest
+
+# Persistent job scout worker
+SCOUT_ENABLED=false
+SCOUT_INTERVAL_SECONDS=21600
+SCOUT_BOT_NAME=Data Science Job Scout
+# Keep this focused on public listings; never submit applications automatically.
+SCOUT_PROMPT=Scout approved public job sources for data science, machine learning, and analytics roles. Extract and save relevant listings with save_job. Do not log in, bypass CAPTCHAs, or submit applications.
+
+
+
+================================================
+FILE: .env.example:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: .gitignore:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/alembic.ini
+================================================
+[alembic]
+script_location = alembic
+sqlalchemy.url = postgresql+asyncpg://grokbot:grokbot@localhost:5432/grokbot
+
+[loggers]
+keys = root,sqlalchemy,alembic
+
+[handlers]
+keys = console
+
+[formatters]
+keys = generic
+
+[logger_root]
+level = WARN
+handlers = console
+qualname =
+
+[logger_sqlalchemy]
+level = WARN
+handlers =
+qualname = sqlalchemy.engine
+
+[logger_alembic]
+level = INFO
+handlers =
+qualname = alembic
+
+[handler_console]
+class = StreamHandler
+args = (sys.stderr,)
+level = NOTSET
+formatter = generic
+
+[formatter_generic]
+format = %(levelname)-5.5s [%(name)s] %(message)s
+datefmt = %H:%M:%S
+
+
+
+================================================
+FILE: backend/alembic.ini:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/Dockerfile
+================================================
+FROM python:3.12-slim AS builder
+
+RUN apt-get update && apt-get install -y --no-install-recommends     build-essential     curl     && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY pyproject.toml .
+RUN pip install .
+
+FROM python:3.12-slim
+
+WORKDIR /app
+COPY --from=builder /usr/local/lib/python3.12/site-packages /usr/local/lib/python3.12/site-packages
+COPY --from=builder /usr/local/bin /usr/local/bin
+
+RUN playwright install --with-deps chromium
+
+COPY . .
+
+EXPOSE 8000
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+
+
+================================================
+FILE: backend/Dockerfile:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/pyproject.toml
+================================================
+[project]
+name = "open-grokbot"
+version = "0.1.0"
+description = "Open GrokBot Backend"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi[standard]>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "sqlalchemy[asyncio]>=2.0.36",
+    "asyncpg>=0.30.0",
+    "aiosqlite>=0.20.0",
+    "alembic>=1.14.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.6.0",
+    "litellm>=1.50.0",
+    "redis>=5.2.0",
+    "docker>=7.1.0",
+    "browser-use>=0.1.40",
+    "playwright>=1.49.0",
+    "python-multipart>=0.0.12",
+    "httpx>=0.28.0",
+    "python-jose[cryptography]>=3.3.0",
+    "passlib[bcrypt]>=1.7.4",
+    "minio>=7.2.0"
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+
+
+================================================
+FILE: backend/pyproject.toml:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/alembic/env.py
+================================================
+import asyncio
+from logging.config import fileConfig
+from sqlalchemy import pool
+from sqlalchemy.engine import Connection
+from sqlalchemy.ext.asyncio import async_engine_from_config
+from alembic import context
+
+from app.config import settings
+from app.db.session import Base
+import app.models
+
+config = context.config
+config.set_main_option("sqlalchemy.url", settings.DATABASE_URL)
+
+if config.config_file_name is not None:
+    fileConfig(config.config_file_name)
+
+target_metadata = Base.metadata
+
+def run_migrations_offline() -> None:
+    url = config.get_main_option("sqlalchemy.url")
+    context.configure(
+        url=url,
+        target_metadata=target_metadata,
+        literal_binds=True,
+        dialect_opts={"paramstyle": "named"},
+    )
+    with context.begin_transaction():
+        context.run_migrations()
+
+def do_run_migrations(connection: Connection) -> None:
+    context.configure(connection=connection, target_metadata=target_metadata)
+    with context.begin_transaction():
+        context.run_migrations()
+
+async def run_async_migrations() -> None:
+    connectable = async_engine_from_config(
+        config.get_section(config.config_ini_section, {}),
+        prefix="sqlalchemy.",
+        poolclass=pool.NullPool,
+    )
+    async with connectable.connect() as connection:
+        await connection.run_sync(do_run_migrations)
+    await connectable.dispose()
+
+def run_migrations_online() -> None:
+    asyncio.run(run_async_migrations())
+
+if context.is_offline_mode():
+    run_migrations_offline()
+else:
+    run_migrations_online()
+
+
+
+================================================
+FILE: backend/alembic/env.py:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/alembic/versions/.gitkeep
+================================================
+[Empty file]
+
+
+================================================
+FILE: backend/alembic/versions/.gitkeep:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/app/__init__.py
+================================================
+[Empty file]
+
+
+================================================
+FILE: backend/app/__init__.py:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/app/config.py
+================================================
+from pydantic_settings import BaseSettings, SettingsConfigDict
+from typing import List
+
+class Settings(BaseSettings):
+    DATABASE_URL: str = "sqlite+aiosqlite:///./grokbot.db"
+    REDIS_URL: str = "redis://localhost:6379/0"
+    MINIO_ENDPOINT: str = "localhost:9000"
+    MINIO_ACCESS_KEY: str = "minioadmin"
+    MINIO_SECRET_KEY: str = "minioadmin"
+    LLM_PROVIDER: str = "openai"
+    LLM_API_KEY: str = ""
+    LLM_MODEL: str = "gpt-4o"
+    SANDBOX_IMAGE: str = "open-grokbot/sandbox:latest"
+    SECRET_KEY: str = "supersecretkey"
+    CORS_ORIGINS: List[str] = ["*"]
+    
+    model_config = SettingsConfigDict(env_file=".env")
+
+settings = Settings()
+
+
+
+================================================
+FILE: backend/app/config.py:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/app/main.py
+================================================
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from app.config import settings
+from app.db.session import engine, Base
+from app.api import router as api_router
+from app.api.websocket import router as ws_router
+from contextlib import asynccontextmanager
+import logging
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Initialize DB tables
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
+    logger.info("Database tables created")
+
+    # Initialize Redis (optional for local dev)
+    try:
+        import redis.asyncio as aioredis
+        app.state.redis = aioredis.from_url(settings.REDIS_URL)
+        await app.state.redis.ping()
+        logger.info("Redis connected")
+    except Exception as e:
+        logger.warning(f"Redis unavailable (non-critical for local dev): {e}")
+        app.state.redis = None
+
+    # Initialize Docker (optional for local dev)
+    try:
+        import docker
+        app.state.docker_client = docker.from_env()
+        logger.info("Docker connected")
+    except Exception as e:
+        logger.warning(f"Docker unavailable (sandbox features disabled): {e}")
+        app.state.docker_client = None
+
+    yield
+
+    # Cleanup
+    if hasattr(app.state, 'redis') and app.state.redis:
+        await app.state.redis.close()
+    await engine.dispose()
+
+app = FastAPI(
+    title="Open GrokBot API",
+    description="Open-source, self-hosted AI agent platform — an alternative to Grok Bot (x.ai/bot)",
+    version="0.1.0",
+    lifespan=lifespan,
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.CORS_ORIGINS,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+app.include_router(api_router, prefix="/api")
+app.include_router(ws_router)
+
+@app.get("/health")
+async def health_check():
+    return {"status": "ok", "version": "0.1.0"}
+
+
+
+================================================
+FILE: backend/app/main.py:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/app/worker.py
+================================================
+"""Persistent job-scout worker.
+
+The worker invokes the existing AgentOrchestrator on a durable interval. It does
+not hold job results in memory; the agent saves them through the save_job tool.
+"""
+import asyncio
+import logging
+import os
+
+from sqlalchemy import select
+
+from app.db.session import AsyncSessionLocal
+from app.models.bot import Bot
+from app.models.conversation import Conversation
+from app.models.conversation import ConversationParticipant
+from app.services.orchestrator import AgentOrchestrator
+
+logger = logging.getLogger(__name__)
+
+SCOUT_PROMPT = os.getenv(
+    "SCOUT_PROMPT",
+    "Scout approved public job sources for data science, machine learning, and analytics roles. "
+    "Only collect public listings. Extract structured fields and save every relevant listing with save_job. "
+    "Do not log in, bypass CAPTCHAs, submit applications, or contact employers."
+)
+
+
+async def ensure_scout_conversation() -> tuple[str, str] | None:
+    async with AsyncSessionLocal() as db:
+        bot_name = os.getenv("SCOUT_BOT_NAME", "Data Science Job Scout")
+        result = await db.execute(select(Bot).where(Bot.name == bot_name))
+        bot = result.scalar_one_or_none()
+        if bot is None:
+            logger.error("Scout bot %r not found; create it through POST /api/scouts/bootstrap", bot_name)
+            return None
+        conversation_id = os.getenv("SCOUT_CONVERSATION_ID")
+        if conversation_id:
+            return conversation_id, str(bot.id)
+        result = await db.execute(
+            select(Conversation).join(ConversationParticipant).where(ConversationParticipant.bot_id == bot.id)
+        )
+        conversation = result.scalars().first()
+        if conversation is None:
+            conversation = Conversation(title="Persistent job scouting", is_group=False)
+            db.add(conversation)
+            await db.flush()
+            db.add(ConversationParticipant(conversation_id=conversation.id, bot_id=bot.id))
+            await db.commit()
+        return str(conversation.id), str(bot.id)
+
+
+async def run_forever() -> None:
+    interval = int(os.getenv("SCOUT_INTERVAL_SECONDS", "21600"))
+    enabled = os.getenv("SCOUT_ENABLED", "true").lower() == "true"
+    if not enabled:
+        logger.info("SCOUT_ENABLED=false; worker is idle")
+    while True:
+        if enabled:
+            target = await ensure_scout_conversation()
+            if target:
+                conversation_id, _ = target
+                try:
+                    await AgentOrchestrator().process_message(conversation_id, SCOUT_PROMPT)
+                    logger.info("Completed job scout run for conversation %s", conversation_id)
+                except Exception:
+                    logger.exception("Job scout run failed")
+        await asyncio.sleep(interval)
+
+
+if __name__ == "__main__":
+    logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO"))
+    asyncio.run(run_forever())
+
+
+
+================================================
+FILE: backend/app/worker.py:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/app/api/__init__.py
+================================================
+from fastapi import APIRouter
+from .bots import router as bots_router
+from .conversations import router as conversations_router
+from .messages import router as messages_router
+from .jobs import router as jobs_router
+from .scouts import router as scouts_router
+
+router = APIRouter()
+router.include_router(bots_router, prefix="/bots", tags=["bots"])
+router.include_router(conversations_router, prefix="/conversations", tags=["conversations"])
+router.include_router(messages_router, prefix="/conversations", tags=["messages"])
+router.include_router(jobs_router, prefix="/jobs", tags=["jobs"])
+router.include_router(scouts_router, prefix="/scouts", tags=["scouts"])
+
+
+
+================================================
+FILE: backend/app/api/__init__.py:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/app/api/bots.py
+================================================
+from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.future import select
+from typing import List
+from uuid import UUID
+from app.db.session import get_db
+from app.models.bot import Bot
+from app.schemas.bot import BotCreate, BotUpdate, BotResponse
+from app.services.sandbox import SandboxManager
+
+router = APIRouter()
+
+@router.post("", response_model=BotResponse)
+async def create_bot(bot: BotCreate, db: AsyncSession = Depends(get_db)):
+    db_bot = Bot(**bot.model_dump())
+    db.add(db_bot)
+    await db.commit()
+    await db.refresh(db_bot)
+    return db_bot
+
+@router.get("", response_model=List[BotResponse])
+async def list_bots(db: AsyncSession = Depends(get_db)):
+    result = await db.execute(select(Bot))
+    return result.scalars().all()
+
+@router.get("/{bot_id}", response_model=BotResponse)
+async def get_bot(bot_id: UUID, db: AsyncSession = Depends(get_db)):
+    bot = await db.get(Bot, bot_id)
+    if not bot:
+        raise HTTPException(status_code=404, detail="Bot not found")
+    return bot
+
+@router.put("/{bot_id}", response_model=BotResponse)
+async def update_bot(bot_id: UUID, bot_update: BotUpdate, db: AsyncSession = Depends(get_db)):
+    bot = await db.get(Bot, bot_id)
+    if not bot:
+        raise HTTPException(status_code=404, detail="Bot not found")
+    for key, value in bot_update.model_dump(exclude_unset=True).items():
+        setattr(bot, key, value)
+    await db.commit()
+    await db.refresh(bot)
+    return bot
+
+@router.delete("/{bot_id}")
+async def delete_bot(bot_id: UUID, db: AsyncSession = Depends(get_db)):
+    bot = await db.get(Bot, bot_id)
+    if bot:
+        await db.delete(bot)
+        await db.commit()
+    return {"status": "deleted"}
+
+@router.post("/{bot_id}/start")
+async def start_bot(bot_id: UUID, db: AsyncSession = Depends(get_db)):
+    bot = await db.get(Bot, bot_id)
+    if not bot:
+        raise HTTPException(status_code=404, detail="Bot not found")
+    container_id = SandboxManager.create_sandbox(str(bot.id))
+    bot.container_id = container_id
+    bot.status = "idle"
+    await db.commit()
+    return {"status": "started", "container_id": container_id}
+
+@router.post("/{bot_id}/stop")
+async def stop_bot(bot_id: UUID, db: AsyncSession = Depends(get_db)):
+    bot = await db.get(Bot, bot_id)
+    if not bot:
+        raise HTTPException(status_code=404, detail="Bot not found")
+    SandboxManager.stop_sandbox(str(bot.id))
+    bot.container_id = None
+    bot.status = "offline"
+    await db.commit()
+    return {"status": "stopped"}
+
+
+
+================================================
+FILE: backend/app/api/bots.py:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/app/api/conversations.py
+================================================
+from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.future import select
+from sqlalchemy.orm import selectinload
+from typing import List
+from uuid import UUID
+from app.db.session import get_db
+from app.models.conversation import Conversation, ConversationParticipant
+from app.models.message import Message
+from app.schemas.conversation import ConversationCreate, ConversationResponse
+from app.schemas.message import MessageResponse
+
+router = APIRouter()
+
+@router.post("", response_model=ConversationResponse)
+async def create_conversation(conv: ConversationCreate, db: AsyncSession = Depends(get_db)):
+    db_conv = Conversation(title=conv.title, is_group=conv.is_group)
+    db.add(db_conv)
+    await db.flush()
+    for bot_id in conv.bot_ids:
+        part = ConversationParticipant(conversation_id=db_conv.id, bot_id=bot_id)
+        db.add(part)
+    await db.commit()
+    await db.refresh(db_conv)
+    return db_conv
+
+@router.get("", response_model=List[ConversationResponse])
+async def list_conversations(db: AsyncSession = Depends(get_db)):
+    result = await db.execute(select(Conversation))
+    return result.scalars().all()
+
+@router.get("/{id}")
+async def get_conversation(id: UUID, db: AsyncSession = Depends(get_db)):
+    result = await db.execute(
+        select(Conversation).options(selectinload(Conversation.messages)).filter(Conversation.id == id)
+    )
+    conv = result.scalars().first()
+    if not conv:
+        raise HTTPException(status_code=404, detail="Conversation not found")
+    return {"conversation": conv, "messages": conv.messages[-50:]}
+
+@router.post("/{id}/participants")
+async def add_participant(id: UUID, bot_id: UUID, db: AsyncSession = Depends(get_db)):
+    part = ConversationParticipant(conversation_id=id, bot_id=bot_id)
+    db.add(part)
+    await db.commit()
+    return {"status": "added"}
+
+@router.delete("/{id}/participants/{bot_id}")
+async def remove_participant(id: UUID, bot_id: UUID, db: AsyncSession = Depends(get_db)):
+    result = await db.execute(select(ConversationParticipant).filter_by(conversation_id=id, bot_id=bot_id))
+    part = result.scalars().first()
+    if part:
+        await db.delete(part)
+        await db.commit()
+    return {"status": "removed"}
+
+
+
+================================================
+FILE: backend/app/api/conversations.py:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/app/api/jobs.py
+================================================
+from typing import List, Optional
+
+from fastapi import APIRouter, Depends, Query
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.db.session import get_db
+from app.models.job import Job
+from app.schemas.job import JobResponse
+
+router = APIRouter()
+
+
+@router.get("", response_model=List[JobResponse])
+async def list_jobs(
+    source: Optional[str] = None,
+    remote: Optional[bool] = None,
+    skill: Optional[str] = Query(default=None, description="Case-insensitive search in title, company, description, and requirements"),
+    limit: int = Query(default=50, ge=1, le=200),
+    db: AsyncSession = Depends(get_db),
+):
+    query = select(Job).order_by(Job.discovered_at.desc()).limit(limit)
+    if source:
+        query = query.where(Job.source.ilike(f"%{source}%"))
+    if remote is not None:
+        query = query.where(Job.remote == remote)
+    if skill:
+        needle = f"%{skill}%"
+        query = query.where(
+            Job.title.ilike(needle) | Job.company.ilike(needle) | Job.description.ilike(needle)
+        )
+    result = await db.execute(query)
+    return result.scalars().all()
+
+
+@router.get("/{job_id}", response_model=JobResponse)
+async def get_job(job_id: str, db: AsyncSession = Depends(get_db)):
+    result = await db.execute(select(Job).where(Job.id == job_id))
+    return result.scalar_one()
+
+
+
+================================================
+FILE: backend/app/api/jobs.py:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/app/api/messages.py
+================================================
+from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.future import select
+from typing import List
+from uuid import UUID
+from app.db.session import get_db
+from app.models.message import Message
+from app.schemas.message import MessageCreate, MessageResponse
+import asyncio
+
+router = APIRouter()
+
+@router.post("/{id}/messages")
+async def send_message(id: UUID, msg: MessageCreate, db: AsyncSession = Depends(get_db)):
+    from app.services.orchestrator import AgentOrchestrator
+    # Trigger orchestrator in background
+    orchestrator = AgentOrchestrator()
+    asyncio.create_task(orchestrator.process_message(str(id), msg.content))
+    
+    return {"status": "processing"}
+
+@router.get("/{id}/messages", response_model=List[MessageResponse])
+async def list_messages(id: UUID, limit: int = 50, offset: int = 0, db: AsyncSession = Depends(get_db)):
+    result = await db.execute(
+        select(Message)
+        .filter(Message.conversation_id == id)
+        .order_by(Message.created_at.desc())
+        .offset(offset)
+        .limit(limit)
+    )
+    return result.scalars().all()
+
+
+
+================================================
+FILE: backend/app/api/messages.py:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/app/api/scouts.py
+================================================
+from fastapi import APIRouter, Depends
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.db.session import get_db
+from app.models.bot import Bot
+from app.models.conversation import Conversation, ConversationParticipant
+
+router = APIRouter()
+
+SCOUT_TOOLS = ["browser", "filesystem", "save_job"]
+SCOUT_PROMPT = (
+    "You are a persistent data science job scout. Search only public, approved job pages. "
+    "Use browser tools to discover listings, extract structured fields, and call save_job for each relevant listing. "
+    "Do not log in, bypass CAPTCHAs, submit applications, send messages, or invent missing fields. "
+    "Prefer canonical job URLs and avoid duplicates."
+)
+
+
+@router.post("/bootstrap")
+async def bootstrap_scout(db: AsyncSession = Depends(get_db)):
+    name = "Data Science Job Scout"
+    from sqlalchemy import select
+    result = await db.execute(select(Bot).where(Bot.name == name))
+    bot = result.scalar_one_or_none()
+    if bot is None:
+        bot = Bot(name=name, role="job_scout", description="Persistent scout for public data science jobs", system_prompt=SCOUT_PROMPT, llm_provider="openai", llm_model="gpt-4o-mini", tools_enabled=SCOUT_TOOLS, memory_enabled=True, status="idle")
+        db.add(bot)
+        await db.flush()
+    conversation = Conversation(title="Persistent job scouting", is_group=False)
+    db.add(conversation)
+    await db.flush()
+    db.add(ConversationParticipant(conversation_id=conversation.id, bot_id=bot.id))
+    await db.commit()
+    return {"bot_id": str(bot.id), "conversation_id": str(conversation.id), "status": "ready"}
+
+
+
+================================================
+FILE: backend/app/api/scouts.py:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/app/api/websocket.py
+================================================
+from fastapi import APIRouter, WebSocket, WebSocketDisconnect
+from typing import Dict, List
+from uuid import UUID
+
+router = APIRouter()
+
+class ConnectionManager:
+    def __init__(self):
+        self.active_connections: Dict[UUID, List[WebSocket]] = {}
+
+    async def connect(self, websocket: WebSocket, conversation_id: UUID):
+        await websocket.accept()
+        if conversation_id not in self.active_connections:
+            self.active_connections[conversation_id] = []
+        self.active_connections[conversation_id].append(websocket)
+
+    def disconnect(self, websocket: WebSocket, conversation_id: UUID):
+        if conversation_id in self.active_connections:
+            self.active_connections[conversation_id].remove(websocket)
+
+    async def broadcast(self, message: str, conversation_id: UUID):
+        if conversation_id in self.active_connections:
+            for connection in self.active_connections[conversation_id]:
+                await connection.send_text(message)
+
+manager = ConnectionManager()
+
+@router.websocket("/ws/{conversation_id}")
+async def websocket_endpoint(websocket: WebSocket, conversation_id: UUID):
+    await manager.connect(websocket, conversation_id)
+    try:
+        while True:
+            data = await websocket.receive_text()
+            if data == "ping":
+                await websocket.send_text("pong")
+    except WebSocketDisconnect:
+        manager.disconnect(websocket, conversation_id)
+
+
+
+================================================
+FILE: backend/app/api/websocket.py:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/app/db/__init__.py
+================================================
+[Empty file]
+
+
+================================================
+FILE: backend/app/db/__init__.py:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/app/db/session.py
+================================================
+from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession, async_sessionmaker
+from sqlalchemy.orm import declarative_base
+from app.config import settings
+
+connect_args = {}
+if settings.DATABASE_URL.startswith("sqlite"):
+    connect_args = {"check_same_thread": False}
+
+engine = create_async_engine(
+    settings.DATABASE_URL,
+    echo=False,
+    connect_args=connect_args,
+)
+AsyncSessionLocal = async_sessionmaker(engine, expire_on_commit=False, class_=AsyncSession)
+Base = declarative_base()
+
+async def get_db():
+    async with AsyncSessionLocal() as session:
+        yield session
+
+
+
+================================================
+FILE: backend/app/db/session.py:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/app/models/__init__.py
+================================================
+from .bot import Bot
+from .conversation import Conversation, ConversationParticipant
+from .message import Message
+from .task import Task
+from .job import Job
+from app.db.session import Base
+
+
+
+================================================
+FILE: backend/app/models/__init__.py:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/app/models/bot.py
+================================================
+from sqlalchemy import Column, String, Text, Boolean, DateTime, JSON
+
+import uuid
+import datetime
+from app.db.session import Base
+
+class Bot(Base):
+    __tablename__ = "bots"
+    
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    name = Column(String, unique=True, nullable=False)
+    role = Column(String, nullable=False)
+    description = Column(Text, nullable=True)
+    avatar_url = Column(String, nullable=True)
+    system_prompt = Column(Text, nullable=False)
+    llm_provider = Column(String, nullable=False)
+    llm_model = Column(String, nullable=False)
+    tools_enabled = Column(JSON, nullable=False, default=list)
+    memory_enabled = Column(Boolean, default=True)
+    status = Column(String, default="offline") # idle, working, waiting, error, offline
+    container_id = Column(String, nullable=True)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+    updated_at = Column(DateTime, default=datetime.datetime.utcnow, onupdate=datetime.datetime.utcnow)
+
+
+
+================================================
+FILE: backend/app/models/bot.py:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/app/models/conversation.py
+================================================
+from sqlalchemy import Column, String, Boolean, DateTime, ForeignKey
+
+import uuid
+import datetime
+from app.db.session import Base
+from sqlalchemy.orm import relationship
+
+class Conversation(Base):
+    __tablename__ = "conversations"
+    
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    title = Column(String, nullable=False)
+    is_group = Column(Boolean, default=False)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+    updated_at = Column(DateTime, default=datetime.datetime.utcnow, onupdate=datetime.datetime.utcnow)
+    
+    participants = relationship("ConversationParticipant", back_populates="conversation")
+    messages = relationship("Message", back_populates="conversation")
+
+class ConversationParticipant(Base):
+    __tablename__ = "conversation_participants"
+    
+    conversation_id = Column(String(36), ForeignKey("conversations.id"), primary_key=True)
+    bot_id = Column(String(36), ForeignKey("bots.id"), primary_key=True)
+    joined_at = Column(DateTime, default=datetime.datetime.utcnow)
+    
+    conversation = relationship("Conversation", back_populates="participants")
+
+
+
+================================================
+FILE: backend/app/models/conversation.py:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/app/models/job.py
+================================================
+import datetime
+import uuid
+
+from sqlalchemy import Boolean, Column, DateTime, Integer, JSON, String, Text
+
+from app.db.session import Base
+
+
+class Job(Base):
+    __tablename__ = "jobs"
+
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    dedupe_key = Column(String(64), unique=True, nullable=False, index=True)
+    source = Column(String, nullable=False)
+    source_url = Column(String, nullable=False)
+    title = Column(String, nullable=False)
+    company = Column(String, nullable=False)
+    location = Column(String, nullable=True)
+    remote = Column(Boolean, default=False, nullable=False)
+    employment_type = Column(String, nullable=True)
+    salary_min = Column(Integer, nullable=True)
+    salary_max = Column(Integer, nullable=True)
+    description = Column(Text, nullable=True)
+    requirements = Column(JSON, nullable=True, default=list)
+    posted_at = Column(DateTime, nullable=True)
+    discovered_at = Column(DateTime, default=datetime.datetime.utcnow, nullable=False)
+    updated_at = Column(DateTime, default=datetime.datetime.utcnow, onupdate=datetime.datetime.utcnow, nullable=False)
+
+
+
+================================================
+FILE: backend/app/models/job.py:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/app/models/message.py
+================================================
+from sqlalchemy import Column, String, Text, DateTime, ForeignKey, JSON
+
+import uuid
+import datetime
+from app.db.session import Base
+from sqlalchemy.orm import relationship
+
+class Message(Base):
+    __tablename__ = "messages"
+    
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    conversation_id = Column(String(36), ForeignKey("conversations.id"), nullable=False)
+    sender_type = Column(String, nullable=False) # user, bot, system
+    sender_bot_id = Column(String(36), ForeignKey("bots.id"), nullable=True)
+    content = Column(Text, nullable=False)
+    message_type = Column(String, nullable=False, default="text") # text, tool_call, tool_result, status_update, handoff
+    metadata_json = Column(JSON, nullable=True)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+    
+    conversation = relationship("Conversation", back_populates="messages")
+
+
+
+================================================
+FILE: backend/app/models/message.py:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/app/models/task.py
+================================================
+from sqlalchemy import Column, String, Text, DateTime, ForeignKey, JSON
+
+import uuid
+import datetime
+from app.db.session import Base
+
+class Task(Base):
+    __tablename__ = "tasks"
+    
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    conversation_id = Column(String(36), ForeignKey("conversations.id"), nullable=False)
+    bot_id = Column(String(36), ForeignKey("bots.id"), nullable=False)
+    title = Column(String, nullable=False)
+    description = Column(Text, nullable=False)
+    status = Column(String, default="pending") # pending, running, waiting_approval, completed, failed, cancelled
+    result = Column(JSON, nullable=True)
+    steps = Column(JSON, nullable=True, default=list)
+    started_at = Column(DateTime, nullable=True)
+    completed_at = Column(DateTime, nullable=True)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+
+
+================================================
+FILE: backend/app/models/task.py:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/app/schemas/__init__.py
+================================================
+[Empty file]
+
+
+================================================
+FILE: backend/app/schemas/__init__.py:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/app/schemas/bot.py
+================================================
+from pydantic import BaseModel, ConfigDict
+from typing import List, Optional
+from uuid import UUID
+from datetime import datetime
+
+class BotBase(BaseModel):
+    name: str
+    role: str
+    description: Optional[str] = None
+    avatar_url: Optional[str] = None
+    system_prompt: str
+    llm_provider: str
+    llm_model: str
+    tools_enabled: List[str] = []
+    memory_enabled: bool = True
+
+class BotCreate(BotBase):
+    pass
+
+class BotUpdate(BaseModel):
+    name: Optional[str] = None
+    role: Optional[str] = None
+    description: Optional[str] = None
+    avatar_url: Optional[str] = None
+    system_prompt: Optional[str] = None
+    llm_provider: Optional[str] = None
+    llm_model: Optional[str] = None
+    tools_enabled: Optional[List[str]] = None
+    memory_enabled: Optional[bool] = None
+    status: Optional[str] = None
+
+class BotResponse(BotBase):
+    id: UUID
+    status: str
+    container_id: Optional[str] = None
+    created_at: datetime
+    updated_at: datetime
+    
+    model_config = ConfigDict(from_attributes=True)
+
+
+
+================================================
+FILE: backend/app/schemas/bot.py:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/app/schemas/conversation.py
+================================================
+from pydantic import BaseModel, ConfigDict
+from typing import List, Optional
+from uuid import UUID
+from datetime import datetime
+
+class ConversationBase(BaseModel):
+    title: str
+    is_group: bool = False
+
+class ConversationCreate(ConversationBase):
+    bot_ids: List[UUID] = []
+
+class ConversationResponse(ConversationBase):
+    id: UUID
+    created_at: datetime
+    updated_at: datetime
+    
+    model_config = ConfigDict(from_attributes=True)
+
+
+
+================================================
+FILE: backend/app/schemas/conversation.py:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/app/schemas/job.py
+================================================
+from datetime import datetime
+from typing import List, Optional
+
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl
+
+
+class JobCreate(BaseModel):
+    source: str = Field(min_length=1, max_length=200)
+    source_url: HttpUrl
+    title: str = Field(min_length=1, max_length=500)
+    company: str = Field(min_length=1, max_length=300)
+    location: Optional[str] = None
+    remote: bool = False
+    employment_type: Optional[str] = None
+    salary_min: Optional[int] = Field(default=None, ge=0)
+    salary_max: Optional[int] = Field(default=None, ge=0)
+    description: Optional[str] = None
+    requirements: List[str] = []
+    posted_at: Optional[datetime] = None
+
+
+class JobResponse(JobCreate):
+    id: str
+    dedupe_key: str
+    discovered_at: datetime
+    updated_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+
+================================================
+FILE: backend/app/schemas/job.py:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/app/schemas/message.py
+================================================
+from pydantic import BaseModel, ConfigDict
+from typing import Optional, Any, Dict
+from uuid import UUID
+from datetime import datetime
+
+class MessageBase(BaseModel):
+    sender_type: str
+    sender_bot_id: Optional[UUID] = None
+    content: str
+    message_type: str = "text"
+    metadata_json: Optional[Dict[str, Any]] = None
+
+class MessageCreate(MessageBase):
+    pass
+
+class MessageResponse(MessageBase):
+    id: UUID
+    conversation_id: UUID
+    created_at: datetime
+    
+    model_config = ConfigDict(from_attributes=True)
+
+
+
+================================================
+FILE: backend/app/schemas/message.py:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/app/schemas/task.py
+================================================
+from pydantic import BaseModel, ConfigDict
+from typing import List, Optional, Any, Dict
+from uuid import UUID
+from datetime import datetime
+
+class TaskBase(BaseModel):
+    title: str
+    description: str
+    bot_id: UUID
+
+class TaskCreate(TaskBase):
+    pass
+
+class TaskResponse(TaskBase):
+    id: UUID
+    conversation_id: UUID
+    status: str
+    result: Optional[Dict[str, Any]] = None
+    steps: List[Dict[str, Any]]
+    started_at: Optional[datetime] = None
+    completed_at: Optional[datetime] = None
+    created_at: datetime
+    
+    model_config = ConfigDict(from_attributes=True)
+
+
+
+================================================
+FILE: backend/app/schemas/task.py:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/app/services/__init__.py
+================================================
+[Empty file]
+
+
+================================================
+FILE: backend/app/services/__init__.py:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/app/services/job_store.py
+================================================
+import hashlib
+from datetime import datetime, timezone
+from urllib.parse import urlsplit, urlunsplit
+
+from sqlalchemy import select
+
+from app.models.job import Job
+
+
+def canonicalize_url(url: str) -> str:
+    parts = urlsplit(str(url).strip())
+    return urlunsplit((parts.scheme.lower(), parts.netloc.lower(), parts.path.rstrip("/"), parts.query, ""))
+
+
+def make_dedupe_key(source: str, source_url: str) -> str:
+    value = f"{source.strip().lower()}|{canonicalize_url(source_url)}"
+    return hashlib.sha256(value.encode("utf-8")).hexdigest()
+
+
+async def upsert_job(db, data: dict) -> tuple[Job, bool]:
+    source = str(data["source"]).strip()
+    source_url = canonicalize_url(str(data["source_url"]))
+    key = make_dedupe_key(source, source_url)
+    result = await db.execute(select(Job).where(Job.dedupe_key == key))
+    job = result.scalar_one_or_none()
+    created = job is None
+    if job is None:
+        job = Job(dedupe_key=key, source=source, source_url=source_url)
+        db.add(job)
+
+    allowed = {
+        "title", "company", "location", "remote", "employment_type",
+        "salary_min", "salary_max", "description", "requirements", "posted_at",
+    }
+    for field in allowed:
+        if field in data and data[field] is not None:
+            setattr(job, field, data[field])
+    job.updated_at = datetime.now(timezone.utc).replace(tzinfo=None)
+    if created:
+        job.discovered_at = datetime.now(timezone.utc).replace(tzinfo=None)
+    await db.commit()
+    await db.refresh(job)
+    return job, created
+
+
+
+================================================
+FILE: backend/app/services/job_store.py:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/app/services/llm_gateway.py
+================================================
+import litellm
+from app.config import settings
+
+class LLMGateway:
+    @staticmethod
+    async def complete(messages, tools=None, model=None, provider=None):
+        mdl = model or settings.LLM_MODEL
+        if provider:
+            mdl = f"{provider}/{mdl}"
+        
+        response = await litellm.acompletion(
+            model=mdl,
+            messages=messages,
+            tools=tools,
+            api_key=settings.LLM_API_KEY
+        )
+        return response
+
+    @staticmethod
+    async def stream(messages, tools=None, model=None, provider=None):
+        mdl = model or settings.LLM_MODEL
+        if provider:
+            mdl = f"{provider}/{mdl}"
+            
+        response = await litellm.acompletion(
+            model=mdl,
+            messages=messages,
+            tools=tools,
+            stream=True,
+            api_key=settings.LLM_API_KEY
+        )
+        async for chunk in response:
+            yield chunk
+
+
+
+================================================
+FILE: backend/app/services/llm_gateway.py:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/app/services/memory.py
+================================================
+import redis.asyncio as aioredis
+from app.config import settings
+import json
+import logging
+
+logger = logging.getLogger(__name__)
+
+class MemoryManager:
+    """Manages persistent memory for bots across conversations."""
+
+    def __init__(self):
+        self._redis = None
+
+    async def _get_redis(self):
+        if self._redis is None:
+            try:
+                self._redis = aioredis.from_url(settings.REDIS_URL)
+                await self._redis.ping()
+            except Exception as e:
+                logger.warning(f"Redis unavailable, using in-memory fallback: {e}")
+                self._redis = None
+        return self._redis
+
+    # In-memory fallback when Redis is unavailable
+    _memory_store: dict[str, list] = {}
+
+    async def store_message(
+        self, bot_id: str, conversation_id: str, role: str, content: str
+    ):
+        message = {"role": role, "content": content}
+        key = f"memory:{bot_id}:{conversation_id}"
+        
+        redis = await self._get_redis()
+        if redis:
+            try:
+                await redis.rpush(key, json.dumps(message))
+                await redis.ltrim(key, -100, -1)
+                return
+            except Exception:
+                pass
+        
+        # Fallback to in-memory
+        if key not in self._memory_store:
+            self._memory_store[key] = []
+        self._memory_store[key].append(message)
+        self._memory_store[key] = self._memory_store[key][-100:]
+
+    async def get_context(
+        self, bot_id: str, conversation_id: str = ""
+    ) -> list[dict]:
+        key = f"memory:{bot_id}:{conversation_id}"
+        
+        redis = await self._get_redis()
+        if redis:
+            try:
+                messages = await redis.lrange(key, 0, -1)
+                return [json.loads(m) for m in messages]
+            except Exception:
+                pass
+        
+        return list(self._memory_store.get(key, []))
+
+    async def clear_context(self, bot_id: str, conversation_id: str = ""):
+        key = f"memory:{bot_id}:{conversation_id}"
+        
+        redis = await self._get_redis()
+        if redis:
+            try:
+                await redis.delete(key)
+            except Exception:
+                pass
+        
+        self._memory_store.pop(key, None)
+
+
+
+================================================
+FILE: backend/app/services/memory.py:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/app/services/orchestrator.py
+================================================
+"""
+Agent Orchestrator — The core brain of Open GrokBot.
+
+Handles the full agent loop: receive message → retrieve context → call LLM →
+execute tools → loop until done → broadcast result. Supports both 1:1 and
+multi-agent group chat conversations with autonomous handoffs.
+"""
+
+import json
+import uuid
+import logging
+import asyncio
+from datetime import datetime, timezone
+from typing import Optional
+
+from sqlalchemy import select
+from sqlalchemy.orm import selectinload
+
+from app.config import settings
+from app.db.session import AsyncSessionLocal
+from app.models.bot import Bot
+from app.models.conversation import Conversation, ConversationParticipant
+from app.models.message import Message
+from app.models.task import Task
+from app.services.llm_gateway import LLMGateway
+from app.services.memory import MemoryManager
+from app.services.sandbox import SandboxManager
+from app.services.tools.registry import ToolRegistry
+
+logger = logging.getLogger(__name__)
+
+# Maximum iterations in the agent loop to prevent runaway execution
+MAX_AGENT_ITERATIONS = 25
+
+
+class AgentOrchestrator:
+    """Orchestrates AI agent interactions for conversations.
+
+    For 1:1 chats, routes messages directly to the assigned bot.
+    For group chats, determines which bot(s) should respond and
+    enables autonomous inter-bot messaging and task handoffs.
+    """
+
+    def __init__(self, redis_client=None):
+        self.memory = MemoryManager()
+        self.registry = ToolRegistry()
+        self.redis = redis_client
+        self.registry.register_default_tools()
+
+    async def process_message(
+        self,
+        conversation_id: str,
+        user_message_content: str,
+        sender_type: str = "user",
+        sender_bot_id: Optional[str] = None,
+    ) -> list[dict]:
+        """Main entry point — process an incoming message in a conversation.
+
+        Args:
+            conversation_id: UUID of the conversation.
+            user_message_content: The text content of the message.
+            sender_type: 'user' or 'bot' (for inter-agent messages).
+            sender_bot_id: If sender is a bot, its UUID.
+
+        Returns:
+            List of response message dicts generated by bot(s).
+        """
+        async with AsyncSessionLocal() as db:
+            # Persist the incoming message
+            incoming_msg = Message(
+                id=str(uuid.uuid4()),
+                conversation_id=conversation_id,
+                sender_type=sender_type,
+                sender_bot_id=sender_bot_id,
+                content=user_message_content,
+                message_type="text",
+                created_at=datetime.now(timezone.utc),
+            )
+            db.add(incoming_msg)
+            await db.commit()
+
+            # Load conversation with participants
+            result = await db.execute(
+                select(Conversation)
+                .options(selectinload(Conversation.participants))
+                .where(Conversation.id == conversation_id)
+            )
+            conversation = result.scalar_one_or_none()
+
+            if not conversation:
+                logger.error(f"Conversation {conversation_id} not found")
+                return []
+
+            # Determine responding bots
+            participant_bot_ids = [p.bot_id for p in conversation.participants]
+
+            if conversation.is_group:
+                return await self._handle_group_chat(
+                    db, conversation, participant_bot_ids,
+                    user_message_content, sender_type, sender_bot_id,
+                )
+            else:
+                # 1:1 chat — single bot responds
+                if not participant_bot_ids:
+                    logger.error("No bots in conversation")
+                    return []
+                bot_id = participant_bot_ids[0]
+                return await self._run_agent_loop(
+                    db, conversation_id, bot_id, user_message_content
+                )
+
+    async def _handle_group_chat(
+        self, db, conversation, bot_ids, message, sender_type, sender_bot_id
+    ) -> list[dict]:
+        """Handle multi-agent group chat with autonomous routing.
+
+        Uses a coordinator LLM call to decide which bot(s) should respond,
+        then runs each selected bot's agent loop. Bots can hand off to
+        each other by emitting handoff messages.
+        """
+        # Load all participating bots
+        result = await db.execute(select(Bot).where(Bot.id.in_(bot_ids)))
+        bots = result.scalars().all()
+        bot_map = {str(b.id): b for b in bots}
+
+        # Build a roster description for the coordinator
+        roster = "\n".join(
+            f"- {b.name} (ID: {b.id}): {b.role}. {b.description or ''}"
+            for b in bots
+        )
+
+        # Ask the coordinator which bot(s) should respond
+        coordinator_prompt = [
+            {
+                "role": "system",
+                "content": (
+                    "You are a group chat coordinator. Given the message below and "
+                    "the roster of available bots, decide which bot(s) should respond. "
+                    "Return a JSON array of bot IDs that should respond, in order. "
+                    "Only include bots whose expertise is relevant.\n\n"
+                    f"Bot Roster:\n{roster}"
+                ),
+            },
+            {"role": "user", "content": message},
+        ]
+
+        try:
+            coord_response = await LLMGateway.complete(
+                messages=coordinator_prompt, model="gpt-4o-mini"
+            )
+            responder_ids_raw = coord_response.choices[0].message.content.strip()
+            # Parse JSON array from response
+            responder_ids = json.loads(responder_ids_raw)
+            # Validate IDs exist in conversation
+            responder_ids = [rid for rid in responder_ids if rid in bot_map]
+        except Exception as e:
+            logger.warning(f"Coordinator failed, defaulting to all bots: {e}")
+            responder_ids = list(bot_map.keys())
+
+        if not responder_ids:
+            responder_ids = list(bot_map.keys())[:1]
+
+        # Run each selected bot's agent loop sequentially
+        all_responses = []
+        for bot_id in responder_ids:
+            responses = await self._run_agent_loop(
+                db, str(conversation.id), bot_id, message
+            )
+            all_responses.extend(responses)
+
+            # Check for handoff in the last response
+            for resp in responses:
+                if resp.get("message_type") == "handoff":
+                    handoff_target = resp.get("metadata", {}).get("target_bot_id")
+                    if handoff_target and handoff_target in bot_map:
+                        handoff_msg = resp.get("metadata", {}).get(
+                            "context", message
+                        )
+                        handoff_responses = await self._run_agent_loop(
+                            db, str(conversation.id), handoff_target, handoff_msg
+                        )
+                        all_responses.extend(handoff_responses)
+
+        return all_responses
+
+    async def _run_agent_loop(
+        self, db, conversation_id: str, bot_id: str, trigger_message: str
+    ) -> list[dict]:
+        """Core agent loop for a single bot.
+
+        1. Retrieve conversation context + bot memory
+        2. Call LLM with available tools
+        3. If LLM returns tool calls → execute them → append results → loop
+        4. If LLM returns text → save as bot message → broadcast → done
+        5. Detect task completion and update status
+        """
+        # Load bot configuration
+        result = await db.execute(select(Bot).where(Bot.id == bot_id))
+        bot = result.scalar_one_or_none()
+        if not bot:
+            logger.error(f"Bot {bot_id} not found")
+            return []
+
+        # Update bot status to working
+        bot.status = "working"
+        await db.commit()
+        await self._broadcast_status(bot_id, "working")
+
+        responses = []
+
+        try:
+            # Build system prompt
+            system_prompt = self._build_system_prompt(bot)
+
+            # Retrieve conversation history and persistent memory
+            context_messages = await self.memory.get_context(
+                bot_id, conversation_id
+            )
+
+            # Prepend system message
+            messages = [{"role": "system", "content": system_prompt}]
+            messages.extend(context_messages)
+            messages.append({"role": "user", "content": trigger_message})
+
+            # Get available tools for this bot
+            tools = self.registry.get_tools_for_bot(bot)
+
+            # Agent loop
+            for iteration in range(MAX_AGENT_ITERATIONS):
+                logger.info(
+                    f"Agent loop iteration {iteration + 1} for bot '{bot.name}'"
+                )
+
+                response = await LLMGateway.complete(
+                    messages=messages,
+                    tools=tools if tools else None,
+                    model=bot.llm_model,
+                    provider=bot.llm_provider,
+                )
+
+                reply = response.choices[0].message
+
+                # Handle tool calls
+                if reply.tool_calls:
+                    # Append assistant message with tool calls
+                    messages.append(reply.model_dump())
+
+                    for tool_call in reply.tool_calls:
+                        func_name = tool_call.function.name
+                        try:
+                            args = json.loads(tool_call.function.arguments)
+                        except json.JSONDecodeError:
+                            args = {}
+
+                        logger.info(
+                            f"Bot '{bot.name}' calling tool: {func_name}({args})"
+                        )
+
+                        # Broadcast tool call status
+                        tool_msg = await self._save_message(
+                            db, conversation_id, "bot", bot_id,
+                            f"Calling tool: {func_name}",
+                            message_type="tool_call",
+                            metadata={
+                                "tool_name": func_name,
+                                "arguments": args,
+                                "tool_call_id": tool_call.id,
+                            },
+                        )
+                        responses.append(tool_msg)
+
+                        # Execute the tool
+                        tool_result = await self.registry.execute_tool(
+                            func_name, args, bot_id
+                        )
+
+                        # Save tool result
+                        result_msg = await self._save_message(
+                            db, conversation_id, "system", None,
+                            json.dumps(tool_result, default=str),
+                            message_type="tool_result",
+                            metadata={
+                                "tool_name": func_name,
+                                "tool_call_id": tool_call.id,
+                            },
+                        )
+                        responses.append(result_msg)
+
+                        # Append tool result for next LLM call
+                        messages.append({
+                            "role": "tool",
+                            "tool_call_id": tool_call.id,
+                            "content": json.dumps(tool_result, default=str),
+                        })
+
+                    # Continue loop — LLM may want to call more tools
+                    continue
+
+                # Handle text response (no tool calls = done)
+                if reply.content:
+                    # Check for handoff instruction
+                    is_handoff = self._detect_handoff(reply.content)
+
+                    msg_type = "handoff" if is_handoff else "text"
+                    metadata = (
+                        self._parse_handoff(reply.content) if is_handoff else None
+                    )
+
+                    bot_msg = await self._save_message(
+                        db, conversation_id, "bot", bot_id,
+                        reply.content, message_type=msg_type, metadata=metadata,
+                    )
+                    responses.append(bot_msg)
+
+                    # Store in memory
+                    await self.memory.store_message(
+                        bot_id, conversation_id, "assistant", reply.content
+                    )
+
+                # Done — exit the loop
+                break
+
+        except Exception as e:
+            logger.exception(f"Agent loop error for bot '{bot.name}': {e}")
+            bot.status = "error"
+            error_msg = await self._save_message(
+                db, conversation_id, "system", None,
+                f"Error: {str(e)}", message_type="status_update",
+            )
+            responses.append(error_msg)
+        else:
+            bot.status = "idle"
+        finally:
+            await db.commit()
+            await self._broadcast_status(bot_id, bot.status)
+
+        return responses
+
+    def _build_system_prompt(self, bot: Bot) -> str:
+        """Build a complete system prompt for a bot."""
+        base = bot.system_prompt or f"You are {bot.name}, a helpful AI assistant."
+        tools_desc = ""
+        if bot.tools_enabled:
+            tools_desc = (
+                "\n\nYou have access to the following tools:\n"
+                + "\n".join(f"- {t}" for t in bot.tools_enabled)
+                + "\n\nUse them when needed to complete tasks. "
+                "Always aim for end-to-end task completion — don't just describe "
+                "what to do, actually do it using your tools."
+            )
+
+        handoff_desc = (
+            "\n\nIf a task is outside your expertise, you can hand it off to "
+            "another bot by including HANDOFF[bot_name: reason] in your response."
+        )
+
+        return f"{base}\n\nYour role: {bot.role}{tools_desc}{handoff_desc}"
+
+    def _detect_handoff(self, content: str) -> bool:
+        """Detect if a message contains a handoff instruction."""
+        return "HANDOFF[" in content
+
+    def _parse_handoff(self, content: str) -> dict:
+        """Parse handoff metadata from message content."""
+        try:
+            start = content.index("HANDOFF[") + 8
+            end = content.index("]", start)
+            handoff_str = content[start:end]
+            parts = handoff_str.split(":", 1)
+            return {
+                "target_bot_name": parts[0].strip(),
+                "context": parts[1].strip() if len(parts) > 1 else "",
+            }
+        except (ValueError, IndexError):
+            return {}
+
+    async def _save_message(
+        self, db, conversation_id, sender_type, sender_bot_id,
+        content, message_type="text", metadata=None,
+    ) -> dict:
+        """Save a message to the database and broadcast it."""
+        msg = Message(
+            id=str(uuid.uuid4()),
+            conversation_id=conversation_id,
+            sender_type=sender_type,
+            sender_bot_id=sender_bot_id,
+            content=content,
+            message_type=message_type,
+            metadata_json=metadata,
+            created_at=datetime.now(timezone.utc),
+        )
+        db.add(msg)
+        await db.commit()
+
+        msg_dict = {
+            "id": msg.id,
+            "conversation_id": conversation_id,
+            "sender_type": sender_type,
+            "sender_bot_id": sender_bot_id,
+            "content": content,
+            "message_type": message_type,
+            "metadata": metadata,
+            "created_at": msg.created_at.isoformat(),
+        }
+
+        # Broadcast via Redis pub/sub
+        await self._broadcast_message(conversation_id, msg_dict)
+        return msg_dict
+
+    async def _broadcast_message(self, conversation_id: str, message: dict):
+        """Broadcast a message to WebSocket clients via Redis pub/sub."""
+        if self.redis:
+            try:
+                await self.redis.publish(
+                    f"conversation:{conversation_id}",
+                    json.dumps({
+                        "type": "new_message",
+                        "payload": message,
+                    }),
+                )
+            except Exception as e:
+                logger.warning(f"Failed to broadcast message: {e}")
+
+    async def _broadcast_status(self, bot_id: str, status: str):
+        """Broadcast a bot status change."""
+        if self.redis:
+            try:
+                await self.redis.publish(
+                    "bot_status",
+                    json.dumps({
+                        "type": "bot_status",
+                        "payload": {"bot_id": bot_id, "status": status},
+                    }),
+                )
+            except Exception as e:
+                logger.warning(f"Failed to broadcast status: {e}")
+
+
+
+================================================
+FILE: backend/app/services/orchestrator.py:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/app/services/sandbox.py
+================================================
+import docker
+import logging
+from app.config import settings
+
+logger = logging.getLogger(__name__)
+
+class SandboxManager:
+    _client = None
+
+    @classmethod
+    def get_client(cls):
+        if not cls._client:
+            cls._client = docker.from_env()
+        return cls._client
+
+    @classmethod
+    def create_sandbox(cls, bot_id: str):
+        client = cls.get_client()
+        container_name = f"grokbot_sandbox_{bot_id}"
+        try:
+            # Check if exists
+            try:
+                existing = client.containers.get(container_name)
+                existing.start()
+                return existing.id
+            except docker.errors.NotFound:
+                pass
+
+            container = client.containers.run(
+                settings.SANDBOX_IMAGE,
+                name=container_name,
+                detach=True,
+                tty=True,
+                command="tail -f /dev/null",
+                network_mode="bridge"
+            )
+            return container.id
+        except Exception as e:
+            logger.error(f"Failed to create sandbox: {e}")
+            return None
+
+    @classmethod
+    def stop_sandbox(cls, bot_id: str):
+        client = cls.get_client()
+        container_name = f"grokbot_sandbox_{bot_id}"
+        try:
+            container = client.containers.get(container_name)
+            container.stop()
+            container.remove()
+        except docker.errors.NotFound:
+            pass
+        except Exception as e:
+            logger.error(f"Failed to stop sandbox: {e}")
+
+    @classmethod
+    def exec_in_sandbox(cls, bot_id: str, command: str):
+        client = cls.get_client()
+        container_name = f"grokbot_sandbox_{bot_id}"
+        try:
+            container = client.containers.get(container_name)
+            exit_code, output = container.exec_run(command)
+            return {"exit_code": exit_code, "output": output.decode('utf-8')}
+        except Exception as e:
+            logger.error(f"Exec failed: {e}")
+            return {"exit_code": -1, "output": str(e)}
+
+    @classmethod
+    def get_sandbox_status(cls, bot_id: str):
+        client = cls.get_client()
+        container_name = f"grokbot_sandbox_{bot_id}"
+        try:
+            container = client.containers.get(container_name)
+            return container.status
+        except docker.errors.NotFound:
+            return "not_found"
+
+    @classmethod
+    def cleanup_stale_sandboxes(cls):
+        pass
+
+
+
+================================================
+FILE: backend/app/services/sandbox.py:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/app/services/tools/__init__.py
+================================================
+[Empty file]
+
+
+================================================
+FILE: backend/app/services/tools/__init__.py:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/app/services/tools/browser.py
+================================================
+"""
+Browser Tool — AI-powered web browser automation for No-API UI Operation.
+
+Uses the browser-use library with Playwright to navigate web UIs, interact
+with elements, fill forms, and extract content — enabling bots to operate
+any web application without needing an API.
+"""
+
+import asyncio
+import base64
+import logging
+from typing import Optional
+
+from playwright.async_api import async_playwright, Browser, Page, BrowserContext
+
+logger = logging.getLogger(__name__)
+
+
+class BrowserTool:
+    """Browser automation tool using Playwright.
+
+    Provides AI-native web interaction capabilities — bots can log into
+    accounts, navigate UIs, fill forms, click buttons, and extract data
+    from any web application.
+    """
+
+    def __init__(self):
+        self._playwright = None
+        self._browser: Optional[Browser] = None
+        self._contexts: dict[str, BrowserContext] = {}
+        self._pages: dict[str, Page] = {}
+
+    async def _ensure_browser(self):
+        """Lazily initialize the browser instance."""
+        if not self._browser:
+            self._playwright = await async_playwright().start()
+            self._browser = await self._playwright.chromium.launch(
+                headless=True,
+                args=[
+                    "--no-sandbox",
+                    "--disable-setuid-sandbox",
+                    "--disable-dev-shm-usage",
+                    "--disable-gpu",
+                ],
+            )
+            logger.info("Browser instance started")
+
+    async def _get_page(self, session_id: str = "default") -> Page:
+        """Get or create a browser page for a session.
+
+        Sessions allow bots to maintain separate browser states (cookies,
+        logins, etc.) across interactions.
+        """
+        await self._ensure_browser()
+
+        if session_id not in self._pages:
+            context = await self._browser.new_context(
+                viewport={"width": 1280, "height": 720},
+                user_agent=(
+                    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                    "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                ),
+            )
+            page = await context.new_page()
+            self._contexts[session_id] = context
+            self._pages[session_id] = page
+            logger.info(f"Created new browser session: {session_id}")
+
+        return self._pages[session_id]
+
+    async def navigate_to(self, url: str, session_id: str = "default") -> dict:
+        """Navigate to a URL and return page info.
+
+        Args:
+            url: The URL to navigate to.
+            session_id: Browser session identifier for state isolation.
+
+        Returns:
+            Dict with title, url, and status.
+        """
+        page = await self._get_page(session_id)
+        try:
+            response = await page.goto(url, wait_until="domcontentloaded", timeout=30000)
+            await page.wait_for_load_state("networkidle", timeout=10000)
+            title = await page.title()
+            return {
+                "success": True,
+                "title": title,
+                "url": page.url,
+                "status": response.status if response else None,
+            }
+        except Exception as e:
+            logger.error(f"Navigation to {url} failed: {e}")
+            return {"success": False, "error": str(e), "url": url}
+
+    async def click(
+        self, selector: str, session_id: str = "default", timeout: int = 5000
+    ) -> dict:
+        """Click an element on the current page.
+
+        Args:
+            selector: CSS selector or text content to click.
+            session_id: Browser session identifier.
+            timeout: Max wait time in milliseconds.
+
+        Returns:
+            Dict indicating success or failure.
+        """
+        page = await self._get_page(session_id)
+        try:
+            # Try CSS selector first, fall back to text-based
+            try:
+                await page.click(selector, timeout=timeout)
+            except Exception:
+                await page.get_by_text(selector).click(timeout=timeout)
+
+            await page.wait_for_load_state("networkidle", timeout=5000)
+            return {"success": True, "selector": selector}
+        except Exception as e:
+            logger.error(f"Click on '{selector}' failed: {e}")
+            return {"success": False, "error": str(e), "selector": selector}
+
+    async def type_text(
+        self,
+        selector: str,
+        text: str,
+        session_id: str = "default",
+        clear_first: bool = True,
+    ) -> dict:
+        """Type text into an input element.
+
+        Args:
+            selector: CSS selector for the input field.
+            text: Text to type.
+            session_id: Browser session identifier.
+            clear_first: Whether to clear existing content before typing.
+
+        Returns:
+            Dict indicating success or failure.
+        """
+        page = await self._get_page(session_id)
+        try:
+            if clear_first:
+                await page.fill(selector, text, timeout=5000)
+            else:
+                await page.type(selector, text, timeout=5000)
+            return {"success": True, "selector": selector, "text_length": len(text)}
+        except Exception as e:
+            logger.error(f"Type into '{selector}' failed: {e}")
+            return {"success": False, "error": str(e), "selector": selector}
+
+    async def screenshot(
+        self, session_id: str = "default", full_page: bool = False
+    ) -> dict:
+        """Capture a screenshot of the current page.
+
+        Args:
+            session_id: Browser session identifier.
+            full_page: Whether to capture the entire scrollable page.
+
+        Returns:
+            Dict with base64-encoded screenshot and page info.
+        """
+        page = await self._get_page(session_id)
+        try:
+            screenshot_bytes = await page.screenshot(
+                full_page=full_page, type="png"
+            )
+            screenshot_b64 = base64.b64encode(screenshot_bytes).decode("utf-8")
+            title = await page.title()
+            return {
+                "success": True,
+                "screenshot_base64": screenshot_b64,
+                "title": title,
+                "url": page.url,
+                "size_bytes": len(screenshot_bytes),
+            }
+        except Exception as e:
+            logger.error(f"Screenshot failed: {e}")
+            return {"success": False, "error": str(e)}
+
+    async def extract_content(
+        self, instruction: str, session_id: str = "default"
+    ) -> dict:
+        """Extract structured content from the current page.
+
+        Uses selectors and text extraction to pull data from the page.
+        The instruction guides what to extract.
+
+        Args:
+            instruction: Natural language description of what to extract.
+            session_id: Browser session identifier.
+
+        Returns:
+            Dict with extracted text content and page metadata.
+        """
+        page = await self._get_page(session_id)
+        try:
+            # Extract all visible text content
+            text_content = await page.evaluate("""
+                () => {
+                    const walker = document.createTreeWalker(
+                        document.body,
+                        NodeFilter.SHOW_TEXT,
+                        {
+                            acceptNode: (node) => {
+                                const style = window.getComputedStyle(node.parentElement);
+                                if (style.display === 'none' || style.visibility === 'hidden') {
+                                    return NodeFilter.FILTER_REJECT;
+                                }
+                                return node.textContent.trim()
+                                    ? NodeFilter.FILTER_ACCEPT
+                                    : NodeFilter.FILTER_REJECT;
+                            }
+                        }
+                    );
+                    const texts = [];
+                    let node;
+                    while (node = walker.nextNode()) {
+                        texts.push(node.textContent.trim());
+                    }
+                    return texts.join('\\n');
+                }
+            """)
+
+            # Extract links
+            links = await page.evaluate("""
+                () => Array.from(document.querySelectorAll('a[href]')).slice(0, 50).map(a => ({
+                    text: a.textContent.trim(),
+                    href: a.href
+                }))
+            """)
+
+            # Extract form fields
+            forms = await page.evaluate("""
+                () => Array.from(document.querySelectorAll('input, textarea, select')).map(el => ({
+                    type: el.type || el.tagName.toLowerCase(),
+                    name: el.name || el.id,
+                    placeholder: el.placeholder || '',
+                    value: el.value || ''
+                }))
+            """)
+
+            title = await page.title()
+            return {
+                "success": True,
+                "instruction": instruction,
+                "title": title,
+                "url": page.url,
+                "text_content": text_content[:10000],  # Limit size
+                "links": links,
+                "forms": forms,
+            }
+        except Exception as e:
+            logger.error(f"Content extraction failed: {e}")
+            return {"success": False, "error": str(e)}
+
+    async def fill_form(
+        self, fields: dict, session_id: str = "default"
+    ) -> dict:
+        """Fill multiple form fields at once.
+
+        Args:
+            fields: Dict mapping CSS selectors to values.
+            session_id: Browser session identifier.
+
+        Returns:
+            Dict with results for each field.
+        """
+        page = await self._get_page(session_id)
+        results = {}
+        for selector, value in fields.items():
+            try:
+                await page.fill(selector, str(value), timeout=5000)
+                results[selector] = {"success": True}
+            except Exception as e:
+                results[selector] = {"success": False, "error": str(e)}
+
+        return {"success": all(r["success"] for r in results.values()), "fields": results}
+
+    async def execute_action(
+        self, action: str, params: dict, session_id: str = "default"
+    ) -> dict:
+        """Execute a named browser action — unified entry point for the tool registry.
+
+        Args:
+            action: One of 'navigate', 'click', 'type', 'screenshot', 'extract', 'fill_form'.
+            params: Parameters for the action.
+            session_id: Browser session identifier.
+
+        Returns:
+            Dict with action results.
+        """
+        action_map = {
+            "navigate": lambda: self.navigate_to(params.get("url", ""), session_id),
+            "click": lambda: self.click(params.get("selector", ""), session_id),
+            "type": lambda: self.type_text(
+                params.get("selector", ""), params.get("text", ""), session_id
+            ),
+            "screenshot": lambda: self.screenshot(session_id),
+            "extract": lambda: self.extract_content(
+                params.get("instruction", ""), session_id
+            ),
+            "fill_form": lambda: self.fill_form(params.get("fields", {}), session_id),
+        }
+
+        handler = action_map.get(action)
+        if not handler:
+            return {"success": False, "error": f"Unknown action: {action}"}
+
+        return await handler()
+
+    async def close_session(self, session_id: str = "default"):
+        """Close a browser session and clean up resources."""
+        if session_id in self._contexts:
+            await self._contexts[session_id].close()
+            del self._contexts[session_id]
+            del self._pages[session_id]
+            logger.info(f"Closed browser session: {session_id}")
+
+    async def close(self):
+        """Shut down the browser entirely."""
+        for session_id in list(self._contexts.keys()):
+            await self.close_session(session_id)
+        if self._browser:
+            await self._browser.close()
+        if self._playwright:
+            await self._playwright.stop()
+        logger.info("Browser tool shut down")
+
+
+
+================================================
+FILE: backend/app/services/tools/browser.py:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/app/services/tools/filesystem.py
+================================================
+"""
+Filesystem Tool — File operations inside bot sandbox containers.
+
+Read, write, list, and search files within the bot's isolated Docker
+sandbox, enabling persistent file management across sessions.
+"""
+
+import logging
+
+from app.services.sandbox import SandboxManager
+
+logger = logging.getLogger(__name__)
+
+
+class FileSystemTool:
+    """File operations inside a bot's Docker sandbox container."""
+
+    async def read_file(self, bot_id: str, path: str) -> dict:
+        """Read the contents of a file from the sandbox.
+
+        Args:
+            bot_id: The bot's ID (maps to a sandbox container).
+            path: Absolute path to the file inside the container.
+
+        Returns:
+            Dict with file content or error.
+        """
+        logger.info(f"Reading file for bot {bot_id}: {path}")
+        try:
+            result = SandboxManager.exec_in_sandbox(bot_id, f"cat '{path}'")
+            if result["exit_code"] == 0:
+                content = result["output"]
+                # Truncate very large files
+                max_size = 50000
+                truncated = len(content) > max_size
+                return {
+                    "success": True,
+                    "path": path,
+                    "content": content[:max_size],
+                    "size_bytes": len(content),
+                    "truncated": truncated,
+                }
+            else:
+                return {
+                    "success": False,
+                    "path": path,
+                    "error": result["output"],
+                }
+        except Exception as e:
+            logger.error(f"Read file failed: {e}")
+            return {"success": False, "path": path, "error": str(e)}
+
+    async def write_file(self, bot_id: str, path: str, content: str) -> dict:
+        """Write content to a file in the sandbox.
+
+        Creates parent directories automatically if they don't exist.
+
+        Args:
+            bot_id: The bot's ID.
+            path: Absolute path for the file.
+            content: Content to write.
+
+        Returns:
+            Dict indicating success or failure.
+        """
+        logger.info(f"Writing file for bot {bot_id}: {path}")
+        try:
+            # Create parent directories
+            parent_dir = "/".join(path.split("/")[:-1])
+            if parent_dir:
+                SandboxManager.exec_in_sandbox(bot_id, f"mkdir -p '{parent_dir}'")
+
+            # Use heredoc to handle multi-line content safely
+            # Escape single quotes in content
+            safe_content = content.replace("'", "'\\''")
+            command = f"cat > '{path}' << 'GROKBOT_EOF'\n{safe_content}\nGROKBOT_EOF"
+            result = SandboxManager.exec_in_sandbox(bot_id, command)
+
+            if result["exit_code"] == 0:
+                return {
+                    "success": True,
+                    "path": path,
+                    "bytes_written": len(content),
+                }
+            else:
+                return {
+                    "success": False,
+                    "path": path,
+                    "error": result["output"],
+                }
+        except Exception as e:
+            logger.error(f"Write file failed: {e}")
+            return {"success": False, "path": path, "error": str(e)}
+
+    async def list_directory(
+        self, bot_id: str, path: str = "/workspace"
+    ) -> dict:
+        """List files and directories at a given path.
+
+        Args:
+            bot_id: The bot's ID.
+            path: Directory path to list.
+
+        Returns:
+            Dict with list of entries (name, type, size).
+        """
+        logger.info(f"Listing directory for bot {bot_id}: {path}")
+        try:
+            # Use ls with detailed output
+            result = SandboxManager.exec_in_sandbox(
+                bot_id, f"ls -la --time-style=long-iso '{path}' 2>&1"
+            )
+
+            if result["exit_code"] == 0:
+                lines = result["output"].strip().split("\n")
+                entries = []
+                for line in lines[1:]:  # Skip "total" line
+                    parts = line.split(None, 7)
+                    if len(parts) >= 8:
+                        is_dir = parts[0].startswith("d")
+                        entries.append({
+                            "name": parts[7],
+                            "type": "directory" if is_dir else "file",
+                            "permissions": parts[0],
+                            "size": int(parts[4]) if not is_dir else None,
+                            "modified": f"{parts[5]} {parts[6]}",
+                        })
+
+                return {
+                    "success": True,
+                    "path": path,
+                    "entries": entries,
+                    "count": len(entries),
+                }
+            else:
+                return {
+                    "success": False,
+                    "path": path,
+                    "error": result["output"],
+                }
+        except Exception as e:
+            logger.error(f"List directory failed: {e}")
+            return {"success": False, "path": path, "error": str(e)}
+
+    async def search_files(
+        self, bot_id: str, pattern: str, path: str = "/workspace"
+    ) -> dict:
+        """Search for files matching a pattern.
+
+        Args:
+            bot_id: The bot's ID.
+            pattern: Search pattern (glob or filename).
+            path: Directory to search in.
+
+        Returns:
+            Dict with list of matching file paths.
+        """
+        logger.info(f"Searching files for bot {bot_id}: {pattern} in {path}")
+        try:
+            result = SandboxManager.exec_in_sandbox(
+                bot_id, f"find '{path}' -name '{pattern}' -type f 2>/dev/null | head -100"
+            )
+
+            if result["exit_code"] == 0:
+                matches = [
+                    m.strip()
+                    for m in result["output"].strip().split("\n")
+                    if m.strip()
+                ]
+                return {
+                    "success": True,
+                    "pattern": pattern,
+                    "path": path,
+                    "matches": matches,
+                    "count": len(matches),
+                }
+            else:
+                return {
+                    "success": False,
+                    "pattern": pattern,
+                    "error": result["output"],
+                }
+        except Exception as e:
+            logger.error(f"Search files failed: {e}")
+            return {"success": False, "pattern": pattern, "error": str(e)}
+
+
+
+================================================
+FILE: backend/app/services/tools/filesystem.py:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/app/services/tools/registry.py
+================================================
+"""
+Tool Registry — Central registry for all agent tools.
+
+Manages registration, discovery, and execution of tools available to bots.
+Provides OpenAI-compatible tool definitions for LLM function calling.
+"""
+
+import logging
+from typing import Any, Callable, Optional
+
+from app.services.tools.browser import BrowserTool
+from app.services.tools.shell import ShellTool
+from app.services.tools.filesystem import FileSystemTool
+from app.db.session import AsyncSessionLocal
+from app.services.job_store import upsert_job
+
+logger = logging.getLogger(__name__)
+
+# Singleton tool instances
+_browser_tool = BrowserTool()
+_shell_tool = ShellTool()
+_filesystem_tool = FileSystemTool()
+
+
+class ToolRegistry:
+    """Central registry for all tools available to agent bots.
+
+    Tools are registered with OpenAI-compatible function definitions
+    and async handler functions. The registry filters available tools
+    per-bot based on each bot's tools_enabled configuration.
+    """
+
+    def __init__(self):
+        self._tools: dict[str, dict] = {}
+
+    def register(
+        self,
+        name: str,
+        description: str,
+        parameters: dict,
+        handler: Callable,
+    ):
+        """Register a tool with its definition and handler.
+
+        Args:
+            name: Unique tool name (e.g., 'browse_url').
+            description: Human-readable description for the LLM.
+            parameters: JSON Schema for the tool's parameters.
+            handler: Async callable that executes the tool.
+        """
+        self._tools[name] = {
+            "definition": {
+                "type": "function",
+                "function": {
+                    "name": name,
+                    "description": description,
+                    "parameters": parameters,
+                },
+            },
+            "handler": handler,
+        }
+        logger.info(f"Registered tool: {name}")
+
+    def register_default_tools(self):
+        """Register all built-in tools."""
+        # --- Browser Tools ---
+        self.register(
+            name="browse_url",
+            description=(
+                "Navigate to a URL in a web browser and return the page title "
+                "and status. Use this to visit websites, log into services, or "
+                "access web applications."
+            ),
+            parameters={
+                "type": "object",
+                "properties": {
+                    "url": {
+                        "type": "string",
+                        "description": "The URL to navigate to.",
+                    },
+                },
+                "required": ["url"],
+            },
+            handler=self._handle_browse_url,
+        )
+
+        self.register(
+            name="browser_click",
+            description=(
+                "Click an element on the current web page by CSS selector or "
+                "visible text content."
+            ),
+            parameters={
+                "type": "object",
+                "properties": {
+                    "selector": {
+                        "type": "string",
+                        "description": "CSS selector or visible text of the element to click.",
+                    },
+                },
+                "required": ["selector"],
+            },
+            handler=self._handle_browser_click,
+        )
+
+        self.register(
+            name="browser_type",
+            description="Type text into an input field on the current web page.",
+            parameters={
+                "type": "object",
+                "properties": {
+                    "selector": {
+                        "type": "string",
+                        "description": "CSS selector for the input field.",
+                    },
+                    "text": {
+                        "type": "string",
+                        "description": "The text to type into the field.",
+                    },
+                },
+                "required": ["selector", "text"],
+            },
+            handler=self._handle_browser_type,
+        )
+
+        self.register(
+            name="browser_screenshot",
+            description=(
+                "Take a screenshot of the current web page. Returns a base64-"
+                "encoded PNG image along with the page title and URL."
+            ),
+            parameters={"type": "object", "properties": {}},
+            handler=self._handle_browser_screenshot,
+        )
+
+        self.register(
+            name="browser_extract",
+            description=(
+                "Extract text content, links, and form fields from the current "
+                "web page. Use this to read and understand page content."
+            ),
+            parameters={
+                "type": "object",
+                "properties": {
+                    "instruction": {
+                        "type": "string",
+                        "description": "What specific content to extract from the page.",
+                    },
+                },
+                "required": ["instruction"],
+            },
+            handler=self._handle_browser_extract,
+        )
+
+        self.register(
+            name="browser_fill_form",
+            description=(
+                "Fill multiple form fields on the current web page at once. "
+                "Provide a mapping of CSS selectors to values."
+            ),
+            parameters={
+                "type": "object",
+                "properties": {
+                    "fields": {
+                        "type": "object",
+                        "description": "Object mapping CSS selectors to field values.",
+                        "additionalProperties": {"type": "string"},
+                    },
+                },
+                "required": ["fields"],
+            },
+            handler=self._handle_browser_fill_form,
+        )
+
+        # --- Shell Tool ---
+        self.register(
+            name="shell_exec",
+            description=(
+                "Execute a shell command inside the bot's sandbox environment. "
+                "Returns stdout, stderr, and exit code. Use for running scripts, "
+                "installing packages, or any command-line operation."
+            ),
+            parameters={
+                "type": "object",
+                "properties": {
+                    "command": {
+                        "type": "string",
+                        "description": "The shell command to execute.",
+                    },
+                    "timeout": {
+                        "type": "integer",
+                        "description": "Maximum execution time in seconds (default: 30).",
+                        "default": 30,
+                    },
+                    "working_dir": {
+                        "type": "string",
+                        "description": "Working directory for the command (default: /workspace).",
+                        "default": "/workspace",
+                    },
+                },
+                "required": ["command"],
+            },
+            handler=self._handle_shell_exec,
+        )
+
+        # --- Filesystem Tools ---
+        self.register(
+            name="read_file",
+            description="Read the contents of a file from the bot's sandbox filesystem.",
+            parameters={
+                "type": "object",
+                "properties": {
+                    "path": {
+                        "type": "string",
+                        "description": "Absolute path to the file to read.",
+                    },
+                },
+                "required": ["path"],
+            },
+            handler=self._handle_read_file,
+        )
+
+        self.register(
+            name="write_file",
+            description=(
+                "Write content to a file in the bot's sandbox filesystem. "
+                "Creates parent directories if needed."
+            ),
+            parameters={
+                "type": "object",
+                "properties": {
+                    "path": {
+                        "type": "string",
+                        "description": "Absolute path for the file to write.",
+                    },
+                    "content": {
+                        "type": "string",
+                        "description": "The content to write to the file.",
+                    },
+                },
+                "required": ["path", "content"],
+            },
+            handler=self._handle_write_file,
+        )
+
+        self.register(
+            name="list_directory",
+            description="List files and directories at a given path in the sandbox.",
+            parameters={
+                "type": "object",
+                "properties": {
+                    "path": {
+                        "type": "string",
+                        "description": "Absolute path of the directory to list.",
+                        "default": "/workspace",
+                    },
+                },
+                "required": ["path"],
+            },
+            handler=self._handle_list_directory,
+        )
+
+        self.register(
+            name="search_files",
+            description="Search for files matching a pattern in the sandbox filesystem.",
+            parameters={
+                "type": "object",
+                "properties": {
+                    "pattern": {
+                        "type": "string",
+                        "description": "Glob or search pattern (e.g., '*.py', 'config').",
+                    },
+                    "path": {
+                        "type": "string",
+                        "description": "Directory to search in.",
+                        "default": "/workspace",
+                    },
+                },
+                "required": ["pattern"],
+            },
+            handler=self._handle_search_files,
+        )
+
+        self.register(
+            name="save_job",
+            description="Validate and upsert a public job listing into the PostgreSQL jobs database. Never use this for applications or private data.",
+            parameters={
+                "type": "object",
+                "properties": {
+                    "source": {"type": "string"},
+                    "source_url": {"type": "string"},
+                    "title": {"type": "string"},
+                    "company": {"type": "string"},
+                    "location": {"type": "string"},
+                    "remote": {"type": "boolean"},
+                    "employment_type": {"type": "string"},
+                    "salary_min": {"type": "integer", "minimum": 0},
+                    "salary_max": {"type": "integer", "minimum": 0},
+                    "description": {"type": "string"},
+                    "requirements": {"type": "array", "items": {"type": "string"}},
+                },
+                "required": ["source", "source_url", "title", "company"],
+            },
+            handler=self._handle_save_job,
+        )
+
+        logger.info(f"Registered {len(self._tools)} default tools")
+
+    def get_tools_for_bot(self, bot) -> list[dict]:
+        """Get OpenAI-format tool definitions available to a bot.
+
+        Filters tools based on the bot's tools_enabled list. If
+        tools_enabled is None or empty, returns all tools.
+
+        Args:
+            bot: Bot model instance (or None for all tools).
+
+        Returns:
+            List of tool definitions in OpenAI function-calling format.
+        """
+        if bot is None or not getattr(bot, "tools_enabled", None):
+            return [t["definition"] for t in self._tools.values()]
+
+        # Map tool category names to tool prefixes
+        category_map = {
+            "browser": "browse",
+            "shell": "shell",
+            "filesystem": ["read_file", "write_file", "list_directory", "search_files"],
+        }
+
+        enabled_tool_names = set()
+        for category in bot.tools_enabled:
+            category_lower = category.lower()
+            if category_lower in category_map:
+                mapping = category_map[category_lower]
+                if isinstance(mapping, list):
+                    enabled_tool_names.update(mapping)
+                else:
+                    for tool_name in self._tools:
+                        if tool_name.startswith(mapping):
+                            enabled_tool_names.add(tool_name)
+            else:
+                # Direct tool name
+                enabled_tool_names.add(category_lower)
+
+        return [
+            t["definition"]
+            for name, t in self._tools.items()
+            if name in enabled_tool_names
+        ]
+
+    async def execute_tool(
+        self, name: str, arguments: dict, bot_id: str
+    ) -> dict:
+        """Execute a registered tool by name.
+
+        Args:
+            name: The tool name to execute.
+            arguments: Dict of arguments to pass to the handler.
+            bot_id: ID of the bot executing the tool (for sandbox routing).
+
+        Returns:
+            Dict with the tool's execution result.
+        """
+        if name not in self._tools:
+            logger.warning(f"Tool not found: {name}")
+            return {"error": f"Unknown tool: {name}"}
+
+        handler = self._tools[name]["handler"]
+        try:
+            result = await handler(arguments, bot_id)
+            return result
+        except Exception as e:
+            logger.exception(f"Tool execution failed: {name}")
+            return {"error": str(e), "tool": name}
+
+    # --- Handler implementations ---
+
+    async def _handle_browse_url(self, args: dict, bot_id: str) -> dict:
+        return await _browser_tool.navigate_to(args["url"], session_id=bot_id)
+
+    async def _handle_browser_click(self, args: dict, bot_id: str) -> dict:
+        return await _browser_tool.click(args["selector"], session_id=bot_id)
+
+    async def _handle_browser_type(self, args: dict, bot_id: str) -> dict:
+        return await _browser_tool.type_text(
+            args["selector"], args["text"], session_id=bot_id
+        )
+
+    async def _handle_browser_screenshot(self, args: dict, bot_id: str) -> dict:
+        return await _browser_tool.screenshot(session_id=bot_id)
+
+    async def _handle_browser_extract(self, args: dict, bot_id: str) -> dict:
+        return await _browser_tool.extract_content(
+            args.get("instruction", ""), session_id=bot_id
+        )
+
+    async def _handle_browser_fill_form(self, args: dict, bot_id: str) -> dict:
+        return await _browser_tool.fill_form(args.get("fields", {}), session_id=bot_id)
+
+    async def _handle_shell_exec(self, args: dict, bot_id: str) -> dict:
+        return await _shell_tool.execute(
+            bot_id=bot_id,
+            command=args["command"],
+            timeout=args.get("timeout", 30),
+            working_dir=args.get("working_dir", "/workspace"),
+        )
+
+    async def _handle_read_file(self, args: dict, bot_id: str) -> dict:
+        return await _filesystem_tool.read_file(bot_id=bot_id, path=args["path"])
+
+    async def _handle_write_file(self, args: dict, bot_id: str) -> dict:
+        return await _filesystem_tool.write_file(
+            bot_id=bot_id, path=args["path"], content=args["content"]
+        )
+
+    async def _handle_list_directory(self, args: dict, bot_id: str) -> dict:
+        return await _filesystem_tool.list_directory(
+            bot_id=bot_id, path=args.get("path", "/workspace")
+        )
+
+    async def _handle_search_files(self, args: dict, bot_id: str) -> dict:
+        return await _filesystem_tool.search_files(
+            bot_id=bot_id,
+            pattern=args["pattern"],
+            path=args.get("path", "/workspace"),
+        )
+
+    async def _handle_save_job(self, args: dict, bot_id: str) -> dict:
+        required = ("source", "source_url", "title", "company")
+        missing = [field for field in required if not args.get(field)]
+        if missing:
+            return {"success": False, "error": f"Missing required fields: {', '.join(missing)}"}
+        async with AsyncSessionLocal() as db:
+            job, created = await upsert_job(db, args)
+            return {"success": True, "created": created, "job_id": job.id, "dedupe_key": job.dedupe_key, "title": job.title, "company": job.company}
+
+
+
+================================================
+FILE: backend/app/services/tools/registry.py:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/app/services/tools/shell.py
+================================================
+"""
+Shell Tool — Execute commands inside bot sandbox containers.
+
+Runs shell commands via Docker exec in the bot's isolated sandbox,
+capturing stdout, stderr, and exit codes with timeout protection.
+"""
+
+import logging
+from typing import Optional
+
+from app.services.sandbox import SandboxManager
+
+logger = logging.getLogger(__name__)
+
+
+class ShellTool:
+    """Execute shell commands inside a bot's Docker sandbox."""
+
+    async def execute(
+        self,
+        bot_id: str,
+        command: str,
+        timeout: int = 30,
+        working_dir: str = "/workspace",
+    ) -> dict:
+        """Execute a shell command in the bot's sandbox container.
+
+        Args:
+            bot_id: The bot's ID (maps to a sandbox container).
+            command: Shell command to execute.
+            timeout: Maximum execution time in seconds.
+            working_dir: Working directory inside the container.
+
+        Returns:
+            Dict with stdout, stderr, exit_code, and execution info.
+        """
+        logger.info(f"Shell exec for bot {bot_id}: {command}")
+
+        # Wrap command with timeout and working directory
+        wrapped_command = (
+            f"timeout {timeout} bash -c 'cd {working_dir} && {command}'"
+        )
+
+        try:
+            result = SandboxManager.exec_in_sandbox(bot_id, wrapped_command)
+
+            # Parse output — Docker exec returns combined output
+            output = result.get("output", "")
+            exit_code = result.get("exit_code", -1)
+
+            # Truncate very long output to avoid context bloat
+            max_output_len = 10000
+            truncated = False
+            if len(output) > max_output_len:
+                output = output[:max_output_len]
+                truncated = True
+
+            return {
+                "success": exit_code == 0,
+                "exit_code": exit_code,
+                "stdout": output,
+                "stderr": "",  # Docker exec combines streams
+                "command": command,
+                "working_dir": working_dir,
+                "truncated": truncated,
+            }
+        except Exception as e:
+            logger.error(f"Shell execution failed: {e}")
+            return {
+                "success": False,
+                "exit_code": -1,
+                "stdout": "",
+                "stderr": str(e),
+                "command": command,
+                "error": str(e),
+            }
+
+
+
+================================================
+FILE: backend/app/services/tools/shell.py:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: backend/tests/__init__.py
+================================================
+[Empty file]
+
+
+================================================
+FILE: backend/tests/__init__.py:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: frontend/Dockerfile
+================================================
+FROM node:20-alpine AS base
+
+# Install dependencies only when needed
+FROM base AS deps
+RUN apk add --no-cache libc6-compat
+WORKDIR /app
+
+COPY package.json ./
+RUN npm install
+
+# Rebuild the source code only when needed
+FROM base AS builder
+WORKDIR /app
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+
+RUN npm run build
+
+# Production image, copy all the files and run next
+FROM base AS runner
+WORKDIR /app
+
+ENV NODE_ENV production
+ENV NEXT_TELEMETRY_DISABLED 1
+
+RUN addgroup --system --gid 1001 nodejs
+RUN adduser --system --uid 1001 nextjs
+
+COPY --from=builder /app/public ./public
+
+# Set the correct permission for prerender cache
+RUN mkdir .next
+RUN chown nextjs:nodejs .next
+
+# Automatically leverage output traces to reduce image size
+# https://nextjs.org/docs/advanced-features/output-file-tracing
+COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
+COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+
+USER nextjs
+
+EXPOSE 3000
+ENV PORT 3000
+ENV HOSTNAME "0.0.0.0"
+
+CMD ["node", "server.js"]
+
+
+
+================================================
+FILE: frontend/Dockerfile:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: frontend/next-env.d.ts
+================================================
+/// <reference types="next" />
+/// <reference types="next/image-types/global" />
+
+// NOTE: This file should not be edited
+// see https://nextjs.org/docs/app/building-your-application/configuring/typescript for more information.
+
+
+
+================================================
+FILE: frontend/next-env.d.ts:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: frontend/next.config.mjs
+================================================
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  output: 'standalone',
+}
+
+export default nextConfig;
+
+
+
+================================================
+FILE: frontend/next.config.mjs:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: frontend/package-lock.json:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: frontend/package.json
+================================================
+{
+  "name": "open-grokbot-ui",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "^14.2.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "typescript": "^5.6.0",
+    "eslint": "^8.0.0",
+    "eslint-config-next": "^14.2.0"
+  }
+}
+
+
+
+================================================
+FILE: frontend/package.json:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: frontend/tsconfig.json
+================================================
+{
+  "compilerOptions": {
+    "target": "es5",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "node",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "exclude": ["node_modules"]
+}
+
+
+
+================================================
+FILE: frontend/tsconfig.json:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: frontend/src/app/globals.css
+================================================
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* Colors */
+  --bg-main: #0a0e1a;
+  --bg-card: #141927;
+  --bg-card-hover: #1f293d;
+  --bg-panel: #0d1222;
+  
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  
+  --accent-blue: #3b82f6;
+  --accent-blue-hover: #2563eb;
+  
+  --status-green: #10b981;
+  --status-amber: #f59e0b;
+  --status-red: #ef4444;
+  
+  --border-light: rgba(255, 255, 255, 0.1);
+  --border-focus: rgba(59, 130, 246, 0.5);
+  
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  
+  /* Radii */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-full: 9999px;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bg-card-hover);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Typography Helpers */
+.h1 { font-size: 1.5rem; font-weight: 700; }
+.h2 { font-size: 1.25rem; font-weight: 600; }
+.h3 { font-size: 1.125rem; font-weight: 600; }
+.p { font-size: 1rem; }
+.small { font-size: 0.875rem; color: var(--text-secondary); }
+.code { font-family: var(--font-mono); font-size: 0.875rem; }
+
+/* Buttons */
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+  color: inherit;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--accent-blue);
+  color: white;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  font-weight: 500;
+}
+.btn-primary:hover {
+  background-color: var(--accent-blue-hover);
+}
+
+.btn-secondary {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+}
+.btn-secondary:hover {
+  background-color: var(--bg-card-hover);
+}
+
+/* Inputs */
+input, textarea, select {
+  width: 100%;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  color: var(--text-primary);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  transition: border-color 0.2s;
+  outline: none;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--accent-blue);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.7; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-fade-in { animation: fadeIn 0.3s ease forwards; }
+.animate-slide-up { animation: slideUp 0.3s ease forwards; }
+.animate-slide-in-left { animation: slideInLeft 0.3s ease forwards; }
+.animate-pulse { animation: pulse 2s infinite; }
+
+/* Layout Grid */
+.app-layout {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 300px;
+  min-width: 300px;
+  background-color: var(--bg-panel);
+  border-right: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-main);
+  min-width: 0;
+}
+
+.details-panel {
+  width: 350px;
+  min-width: 350px;
+  background-color: var(--bg-panel);
+  border-left: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: absolute;
+    z-index: 10;
+    height: 100%;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .details-panel {
+    display: none;
+  }
+}
+
+.bot-roster-item { display: flex; align-items: center; padding: var(--space-sm) var(--space-md); cursor: pointer; transition: background-color 0.2s; gap: var(--space-sm); }
+.bot-roster-item.active { background-color: var(--bg-card-hover); }
+.bot-roster-avatar { width: 32px; height: 32px; border-radius: var(--radius-full); background-color: var(--accent-blue); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; position: relative; }
+.bot-roster-status { position: absolute; bottom: -2px; right: -2px; width: 10px; height: 10px; border-radius: var(--radius-full); border: 2px solid var(--bg-panel); }
+
+.chat-panel-header { padding: var(--space-md); border-bottom: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between; }
+.chat-panel-messages { flex: 1; overflow-y: auto; padding: var(--space-md); display: flex; flex-direction: column; gap: var(--space-md); }
+.chat-panel-input { padding: var(--space-md); border-top: 1px solid var(--border-light); }
+.chat-panel-input-inner { display: flex; gap: var(--space-sm); }
+
+.message-bubble { max-width: 80%; display: flex; gap: var(--space-sm); }
+.message-bubble.user { flex-direction: row-reverse; align-self: flex-end; }
+.message-bubble.bot { flex-direction: row; align-self: flex-start; }
+.message-avatar { width: 28px; height: 28px; border-radius: var(--radius-full); background-color: var(--accent-blue); color: white; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; flex-shrink: 0; }
+.message-content { padding: var(--space-sm) var(--space-md); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+.message-content.user { background-color: var(--accent-blue); border-top-right-radius: 0; }
+.message-content.bot { background-color: var(--bg-card); border-top-left-radius: 0; }
+
+.task-card-container { background-color: var(--bg-card); padding: var(--space-md); border-radius: var(--radius-md); border: 1px solid var(--border-light); margin-bottom: var(--space-md); }
+.task-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--space-sm); }
+.task-card-status { font-size: 0.75rem; padding: 2px 6px; border-radius: var(--radius-sm); text-transform: uppercase; font-weight: bold; }
+.task-card-progress-bar { height: 4px; background-color: var(--bg-main); border-radius: var(--radius-full); margin-bottom: var(--space-sm); overflow: hidden; }
+.task-card-step { display: flex; align-items: center; gap: var(--space-sm); }
+
+.bot-creator-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 100; }
+.bot-creator-modal { background-color: var(--bg-panel); padding: var(--space-xl); border-radius: var(--radius-lg); width: 100%; max-width: 500px; border: 1px solid var(--border-light); }
+.bot-creator-form { display: flex; flex-direction: column; gap: var(--space-md); }
+
+.settings-tabs { display: flex; border-bottom: 1px solid var(--border-light); }
+.settings-tab { flex: 1; padding: var(--space-sm); border-bottom: 2px solid transparent; }
+.settings-tab.active { border-bottom-color: var(--accent-blue); }
+.settings-content { flex: 1; overflow-y: auto; padding: var(--space-md); }
+
+
+
+================================================
+FILE: frontend/src/app/globals.css:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: frontend/src/app/layout.tsx
+================================================
+import './globals.css';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Open GrokBot',
+  description: 'Open-source, self-hosted alternative to Grok Bot',
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
+}
+
+
+
+================================================
+FILE: frontend/src/app/layout.tsx:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: frontend/src/app/page.tsx
+================================================
+"use client";
+import React, { useState } from 'react';
+import { useBots } from '../hooks/useBots';
+import { BotRoster } from '../components/BotRoster';
+import { ChatPanel } from '../components/ChatPanel';
+import { SettingsPanel } from '../components/SettingsPanel';
+import { BotCreator } from '../components/BotCreator';
+
+export default function Page() {
+  const { bots, selectedBot, setSelectedBot, createBot } = useBots();
+  const [showCreator, setShowCreator] = useState(false);
+
+  return (
+    <div className="app-layout">
+      <BotRoster 
+        bots={bots} 
+        selectedBot={selectedBot} 
+        onSelectBot={setSelectedBot} 
+        onCreateNew={() => setShowCreator(true)} 
+      />
+      
+      <ChatPanel bot={selectedBot} />
+      
+      <SettingsPanel bot={selectedBot} />
+      
+      {showCreator && (
+        <BotCreator 
+          onClose={() => setShowCreator(false)} 
+          onCreate={createBot} 
+        />
+      )}
+    </div>
+  );
+}
+
+
+
+================================================
+FILE: frontend/src/app/page.tsx:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: frontend/src/components/BotCreator.tsx
+================================================
+import React, { useState } from 'react';
+import { Bot } from '../lib/types';
+
+interface BotCreatorProps {
+  onClose: () => void;
+  onCreate: (bot: Partial<Bot>) => void;
+}
+
+export function BotCreator({ onClose, onCreate }: BotCreatorProps) {
+  const [formData, setFormData] = useState({
+    name: '',
+    role: '',
+    description: '',
+    systemPrompt: '',
+    llmModel: 'gpt-4'
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    onCreate(formData);
+    onClose();
+  };
+
+  return (
+    <div style={{
+      position: 'absolute', top: 0, left: 0, right: 0, bottom: 0,
+      backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex',
+      alignItems: 'center', justifyContent: 'center', zIndex: 100
+    }}>
+      <div className="animate-slide-up" style={{
+        backgroundColor: 'var(--bg-panel)',
+        padding: 'var(--space-xl)',
+        borderRadius: 'var(--radius-lg)',
+        width: '100%', maxWidth: '500px',
+        border: '1px solid var(--border-light)'
+      }}>
+        <h2 className="h2" style={{ marginBottom: 'var(--space-lg)' }}>Create New Bot</h2>
+        
+        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-md)' }}>
+          <div>
+            <label className="small" style={{ display: 'block', marginBottom: 'var(--space-xs)' }}>Name</label>
+            <input required value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} />
+          </div>
+          
+          <div>
+            <label className="small" style={{ display: 'block', marginBottom: 'var(--space-xs)' }}>Role</label>
+            <input required value={formData.role} onChange={e => setFormData({...formData, role: e.target.value})} />
+          </div>
+          
+          <div>
+            <label className="small" style={{ display: 'block', marginBottom: 'var(--space-xs)' }}>Model</label>
+            <select value={formData.llmModel} onChange={e => setFormData({...formData, llmModel: e.target.value})}>
+              <option value="gpt-4">GPT-4</option>
+              <option value="claude-3-opus">Claude 3 Opus</option>
+              <option value="llama-3">Llama 3 (Local)</option>
+            </select>
+          </div>
+          
+          <div>
+            <label className="small" style={{ display: 'block', marginBottom: 'var(--space-xs)' }}>System Prompt</label>
+            <textarea 
+              rows={4} required
+              value={formData.systemPrompt} 
+              onChange={e => setFormData({...formData, systemPrompt: e.target.value})} 
+            />
+          </div>
+          
+          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--space-sm)', marginTop: 'var(--space-md)' }}>
+            <button type="button" className="btn-secondary" onClick={onClose}>Cancel</button>
+            <button type="submit" className="btn-primary">Create Bot</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
+
+
+
+================================================
+FILE: frontend/src/components/BotCreator.tsx:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: frontend/src/components/BotRoster.tsx
+================================================
+import React from 'react';
+import { Bot, BotStatus } from '../lib/types';
+
+interface BotRosterProps {
+  bots: Bot[];
+  selectedBot: Bot | null;
+  onSelectBot: (bot: Bot) => void;
+  onCreateNew: () => void;
+}
+
+export function BotRoster({ bots, selectedBot, onSelectBot, onCreateNew }: BotRosterProps) {
+  const getStatusColor = (status: BotStatus) => {
+    switch (status) {
+      case BotStatus.ONLINE: return 'var(--status-green)';
+      case BotStatus.WORKING: return 'var(--status-amber)';
+      case BotStatus.ERROR: return 'var(--status-red)';
+      default: return 'var(--text-muted)';
+    }
+  };
+
+  return (
+    <div className="sidebar">
+      <div style={{ padding: 'var(--space-md)' }}>
+        <input type="text" placeholder="Search bots..." />
+      </div>
+      
+      <div style={{ flex: 1, overflowY: 'auto' }}>
+        <h3 className="small" style={{ padding: '0 var(--space-md)', margin: 'var(--space-sm) 0' }}>TEAM</h3>
+        
+        {bots.map(bot => (
+          <div 
+            key={bot.id}
+            onClick={() => onSelectBot(bot)}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              padding: 'var(--space-sm) var(--space-md)',
+              cursor: 'pointer',
+              backgroundColor: selectedBot?.id === bot.id ? 'var(--bg-card-hover)' : 'transparent',
+              transition: 'background-color 0.2s',
+              gap: 'var(--space-sm)'
+            }}
+          >
+            <div style={{
+              width: '32px', height: '32px', borderRadius: 'var(--radius-full)',
+              backgroundColor: 'var(--accent-blue)', color: 'white',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              fontWeight: 'bold', position: 'relative'
+            }}>
+              {bot.avatar || bot.name.charAt(0)}
+              <div 
+                className={bot.status === BotStatus.WORKING ? 'animate-pulse' : ''}
+                style={{
+                  position: 'absolute', bottom: -2, right: -2,
+                  width: '10px', height: '10px', borderRadius: 'var(--radius-full)',
+                  backgroundColor: getStatusColor(bot.status),
+                  border: '2px solid var(--bg-panel)'
+                }}
+              />
+            </div>
+            
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div className="p" style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{bot.name}</div>
+              <div className="small" style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{bot.role}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+      
+      <div style={{ padding: 'var(--space-md)' }}>
+        <button className="btn-secondary" style={{ width: '100%' }} onClick={onCreateNew}>
+          + New Bot
+        </button>
+      </div>
+    </div>
+  );
+}
+
+
+
+================================================
+FILE: frontend/src/components/BotRoster.tsx:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: frontend/src/components/ChatPanel.tsx
+================================================
+import React, { useState, useRef, useEffect } from 'react';
+import { Bot, Message, MessageType } from '../lib/types';
+import { MessageBubble } from './MessageBubble';
+import { api } from '../lib/api';
+
+interface ChatPanelProps {
+  bot: Bot | null;
+}
+
+export function ChatPanel({ bot }: ChatPanelProps) {
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [input, setInput] = useState('');
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (bot) {
+      // Mock fetch messages
+      setMessages([
+        { id: '1', conversationId: '1', senderType: 'bot', senderBotId: bot.id, content: `Hello! I'm ${bot.name}, ready to work.`, messageType: MessageType.TEXT, createdAt: new Date().toISOString() }
+      ]);
+    } else {
+      setMessages([]);
+    }
+  }, [bot]);
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages]);
+
+  const handleSend = async () => {
+    if (!input.trim() || !bot) return;
+    
+    const newMsg: Message = {
+      id: Date.now().toString(),
+      conversationId: '1', // Mock conv ID
+      senderType: 'user',
+      content: input,
+      messageType: MessageType.TEXT,
+      createdAt: new Date().toISOString()
+    };
+    
+    setMessages(prev => [...prev, newMsg]);
+    setInput('');
+    
+    // Mock response
+    setTimeout(() => {
+      setMessages(prev => [...prev, {
+        id: Date.now().toString(),
+        conversationId: '1',
+        senderType: 'bot',
+        senderBotId: bot.id,
+        content: `I received: ${newMsg.content}`,
+        messageType: MessageType.TEXT,
+        createdAt: new Date().toISOString()
+      }]);
+    }, 1000);
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleSend();
+    }
+  };
+
+  if (!bot) {
+    return (
+      <div className="main-content" style={{ alignItems: 'center', justifyContent: 'center' }}>
+        <h2 className="h2" style={{ color: 'var(--text-muted)' }}>Select a bot to start chatting</h2>
+      </div>
+    );
+  }
+
+  return (
+    <div className="main-content">
+      <div style={{
+        padding: 'var(--space-md)',
+        borderBottom: '1px solid var(--border-light)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between'
+      }}>
+        <div>
+          <h2 className="h2">{bot.name}</h2>
+          <span className="small">{bot.role}</span>
+        </div>
+        <button className="btn-secondary" onClick={() => api.startBot(bot.id)}>Start Sandbox</button>
+      </div>
+
+      <div style={{ flex: 1, overflowY: 'auto', padding: 'var(--space-md)', display: 'flex', flexDirection: 'column', gap: 'var(--space-md)' }}>
+        {messages.map(msg => (
+          <MessageBubble key={msg.id} message={msg} bot={bot || undefined} />
+        ))}
+        <div ref={messagesEndRef} />
+      </div>
+
+      <div style={{ padding: 'var(--space-md)', borderTop: '1px solid var(--border-light)' }}>
+        <div style={{ display: 'flex', gap: 'var(--space-sm)' }}>
+          <textarea
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={handleKeyDown}
+            placeholder="Send a message..."
+            style={{ resize: 'none', minHeight: '44px', maxHeight: '120px' }}
+            rows={1}
+          />
+          <button className="btn-primary" onClick={handleSend}>Send</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+
+
+================================================
+FILE: frontend/src/components/ChatPanel.tsx:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: frontend/src/components/MessageBubble.tsx
+================================================
+import React from 'react';
+import { Message, Bot, MessageType } from '../lib/types';
+
+interface MessageBubbleProps {
+  message: Message;
+  bot?: Bot;
+}
+
+export function MessageBubble({ message, bot }: MessageBubbleProps) {
+  const isUser = message.senderType === 'user';
+  const isSystem = message.messageType === MessageType.SYSTEM;
+  
+  if (isSystem) {
+    return (
+      <div style={{ textAlign: 'center', margin: 'var(--space-sm) 0' }}>
+        <span className="small">{message.content}</span>
+      </div>
+    );
+  }
+
+  return (
+    <div className="animate-slide-up" style={{
+      display: 'flex',
+      flexDirection: isUser ? 'row-reverse' : 'row',
+      gap: 'var(--space-sm)',
+      maxWidth: '80%',
+      alignSelf: isUser ? 'flex-end' : 'flex-start'
+    }}>
+      {!isUser && (
+        <div style={{
+          width: '28px', height: '28px', borderRadius: 'var(--radius-full)',
+          backgroundColor: 'var(--accent-blue)', color: 'white',
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          fontSize: '12px', fontWeight: 'bold', flexShrink: 0
+        }}>
+          {bot?.avatar || 'B'}
+        </div>
+      )}
+      
+      <div style={{
+        backgroundColor: isUser ? 'var(--accent-blue)' : 'var(--bg-card)',
+        padding: 'var(--space-sm) var(--space-md)',
+        borderRadius: 'var(--radius-lg)',
+        borderTopRightRadius: isUser ? '0' : 'var(--radius-lg)',
+        borderTopLeftRadius: !isUser ? '0' : 'var(--radius-lg)',
+        boxShadow: 'var(--shadow-sm)'
+      }}>
+        {message.messageType === MessageType.TOOL_CALL ? (
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.875rem' }}>
+            <span style={{ color: 'var(--status-amber)' }}>&gt; Tool Call: </span>
+            {message.content}
+          </div>
+        ) : (
+          <div className="p" style={{ whiteSpace: 'pre-wrap' }}>
+            {message.content}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+
+
+================================================
+FILE: frontend/src/components/MessageBubble.tsx:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: frontend/src/components/SettingsPanel.tsx
+================================================
+import React, { useState } from 'react';
+import { Bot, Task, TaskStatus } from '../lib/types';
+import { TaskCard } from './TaskCard';
+
+interface SettingsPanelProps {
+  bot: Bot | null;
+}
+
+export function SettingsPanel({ bot }: SettingsPanelProps) {
+  const [activeTab, setActiveTab] = useState<'info'|'tasks'|'browser'>('info');
+
+  if (!bot) {
+    return <div className="details-panel" style={{ padding: 'var(--space-md)' }} />;
+  }
+
+  // Mock task for UI
+  const mockTask: Task = {
+    id: 't1', conversationId: 'c1', botId: bot.id, title: 'Analyze Repo', description: 'Read all TS files and find bugs.',
+    status: TaskStatus.RUNNING, createdAt: new Date().toISOString(),
+    steps: [
+      { id: 's1', description: 'Clone repo', completed: true },
+      { id: 's2', description: 'Run eslint', completed: false },
+      { id: 's3', description: 'Generate report', completed: false }
+    ]
+  };
+
+  return (
+    <div className="details-panel">
+      <div style={{ display: 'flex', borderBottom: '1px solid var(--border-light)' }}>
+        <button 
+          style={{ flex: 1, padding: 'var(--space-sm)', borderBottom: activeTab === 'info' ? '2px solid var(--accent-blue)' : '2px solid transparent' }}
+          onClick={() => setActiveTab('info')}
+        >Info</button>
+        <button 
+          style={{ flex: 1, padding: 'var(--space-sm)', borderBottom: activeTab === 'tasks' ? '2px solid var(--accent-blue)' : '2px solid transparent' }}
+          onClick={() => setActiveTab('tasks')}
+        >Tasks</button>
+        <button 
+          style={{ flex: 1, padding: 'var(--space-sm)', borderBottom: activeTab === 'browser' ? '2px solid var(--accent-blue)' : '2px solid transparent' }}
+          onClick={() => setActiveTab('browser')}
+        >Browser</button>
+      </div>
+
+      <div style={{ flex: 1, overflowY: 'auto', padding: 'var(--space-md)' }}>
+        {activeTab === 'info' && (
+          <div className="animate-fade-in">
+            <h3 className="h3" style={{ marginBottom: 'var(--space-sm)' }}>{bot.name}</h3>
+            <p className="small" style={{ marginBottom: 'var(--space-md)' }}>{bot.description}</p>
+            
+            <div style={{ marginBottom: 'var(--space-md)' }}>
+              <span className="small">Model: </span>
+              <span className="p">{bot.llmModel}</span>
+            </div>
+            
+            <div style={{ marginBottom: 'var(--space-md)' }}>
+              <span className="small">Status: </span>
+              <span style={{ color: 'var(--status-green)', textTransform: 'capitalize' }}>{bot.status}</span>
+            </div>
+            
+            <button className="btn-secondary" style={{ width: '100%', color: 'var(--status-red)', borderColor: 'var(--status-red)' }}>
+              Delete Bot
+            </button>
+          </div>
+        )}
+
+        {activeTab === 'tasks' && (
+          <div className="animate-fade-in">
+            <h3 className="h3" style={{ marginBottom: 'var(--space-md)' }}>Active Tasks</h3>
+            <TaskCard task={mockTask} />
+          </div>
+        )}
+
+        {activeTab === 'browser' && (
+          <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'var(--space-md)', paddingTop: 'var(--space-xl)' }}>
+            <div style={{ width: '100%', aspectRatio: '16/9', backgroundColor: '#000', borderRadius: 'var(--radius-md)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <span className="small">No active browser session</span>
+            </div>
+            <button className="btn-primary">Start Browser Session</button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+
+
+================================================
+FILE: frontend/src/components/SettingsPanel.tsx:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: frontend/src/components/TaskCard.tsx
+================================================
+import React from 'react';
+import { Task, TaskStatus } from '../lib/types';
+
+interface TaskCardProps {
+  task: Task;
+}
+
+export function TaskCard({ task }: TaskCardProps) {
+  const getStatusColor = (status: TaskStatus) => {
+    switch (status) {
+      case TaskStatus.COMPLETED: return 'var(--status-green)';
+      case TaskStatus.FAILED: return 'var(--status-red)';
+      case TaskStatus.RUNNING: return 'var(--status-amber)';
+      default: return 'var(--text-muted)';
+    }
+  };
+
+  const completedSteps = task.steps.filter(s => s.completed).length;
+  const progress = task.steps.length ? (completedSteps / task.steps.length) * 100 : 0;
+
+  return (
+    <div style={{
+      backgroundColor: 'var(--bg-card)',
+      padding: 'var(--space-md)',
+      borderRadius: 'var(--radius-md)',
+      border: '1px solid var(--border-light)',
+      marginBottom: 'var(--space-md)'
+    }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 'var(--space-sm)' }}>
+        <h3 className="h3">{task.title}</h3>
+        <span style={{
+          fontSize: '0.75rem', padding: '2px 6px', borderRadius: 'var(--radius-sm)',
+          backgroundColor: `${getStatusColor(task.status)}33`, color: getStatusColor(task.status),
+          textTransform: 'uppercase', fontWeight: 'bold'
+        }}>
+          {task.status}
+        </span>
+      </div>
+      
+      <p className="small" style={{ marginBottom: 'var(--space-md)' }}>{task.description}</p>
+      
+      <div style={{ height: '4px', backgroundColor: 'var(--bg-main)', borderRadius: 'var(--radius-full)', marginBottom: 'var(--space-sm)', overflow: 'hidden' }}>
+        <div style={{ width: `${progress}%`, height: '100%', backgroundColor: getStatusColor(task.status), transition: 'width 0.3s ease' }} />
+      </div>
+      
+      <div className="small" style={{ marginBottom: 'var(--space-md)' }}>
+        {completedSteps} / {task.steps.length} steps completed
+      </div>
+      
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-xs)' }}>
+        {task.steps.map(step => (
+          <div key={step.id} style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-sm)', opacity: step.completed ? 0.7 : 1 }}>
+            <div style={{ color: step.completed ? 'var(--status-green)' : 'var(--text-muted)' }}>
+              {step.completed ? '✓' : '○'}
+            </div>
+            <span className="small" style={{ textDecoration: step.completed ? 'line-through' : 'none' }}>{step.description}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+
+
+================================================
+FILE: frontend/src/components/TaskCard.tsx:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: frontend/src/hooks/useBots.ts
+================================================
+import { useState, useEffect, useCallback } from 'react';
+import { Bot, BotStatus } from '../lib/types';
+import { api } from '../lib/api';
+import { useWebSocket } from './useWebSocket';
+
+export function useBots() {
+  const [bots, setBots] = useState<Bot[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [selectedBot, setSelectedBot] = useState<Bot | null>(null);
+  const { lastMessage } = useWebSocket('default');
+
+  const fetchBots = useCallback(async () => {
+    try {
+      setIsLoading(true);
+      const data = await api.getBots().catch(() => [
+        { id: '1', name: 'DevBot', role: 'Senior Developer', description: 'Writes code', avatar: 'D', status: BotStatus.ONLINE, llmModel: 'gpt-4', toolsEnabled: ['shell'], systemPrompt: 'You are a dev.' } as Bot
+      ]);
+      setBots(data);
+      if (data.length > 0 && !selectedBot) {
+        setSelectedBot(data[0]);
+      }
+    } catch (error) {
+      console.error('Failed to fetch bots', error);
+    } finally {
+      setIsLoading(false);
+    }
+  }, [selectedBot]);
+
+  useEffect(() => {
+    fetchBots();
+  }, [fetchBots]);
+
+  useEffect(() => {
+    if (lastMessage && lastMessage.type === 'bot_status_update') {
+      setBots(prev => prev.map(b => b.id === lastMessage.payload.botId ? { ...b, status: lastMessage.payload.status } : b));
+      if (selectedBot?.id === lastMessage.payload.botId) {
+        setSelectedBot(prev => prev ? { ...prev, status: lastMessage.payload.status } : prev);
+      }
+    }
+  }, [lastMessage, selectedBot]);
+
+  const createBot = async (botData: Partial<Bot>) => {
+    const newBot = await api.createBot(botData).catch(() => ({ ...botData, id: Date.now().toString(), status: BotStatus.IDLE } as Bot));
+    setBots(prev => [...prev, newBot]);
+    return newBot;
+  };
+
+  const updateBot = async (id: string, botData: Partial<Bot>) => {
+    const updated = await api.updateBot(id, botData).catch(() => ({ ...bots.find(b=>b.id===id), ...botData } as Bot));
+    setBots(prev => prev.map(b => b.id === id ? updated : b));
+    if (selectedBot?.id === id) setSelectedBot(updated);
+  };
+
+  const deleteBot = async (id: string) => {
+    await api.deleteBot(id).catch(() => {});
+    setBots(prev => prev.filter(b => b.id !== id));
+    if (selectedBot?.id === id) setSelectedBot(null);
+  };
+
+  return { bots, isLoading, createBot, updateBot, deleteBot, selectedBot, setSelectedBot };
+}
+
+
+
+================================================
+FILE: frontend/src/hooks/useBots.ts:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: frontend/src/hooks/useWebSocket.ts
+================================================
+import { useState, useEffect, useCallback, useRef } from 'react';
+import { WebSocketMessage } from '../lib/types';
+
+const WS_URL = process.env.NEXT_PUBLIC_WS_URL || 'ws://localhost:8000/ws';
+
+export function useWebSocket(conversationId?: string) {
+  const [isConnected, setIsConnected] = useState(false);
+  const [lastMessage, setLastMessage] = useState<WebSocketMessage | null>(null);
+  const ws = useRef<WebSocket | null>(null);
+  const reconnectTimeout = useRef<NodeJS.Timeout>();
+  
+  const connect = useCallback(() => {
+    if (!conversationId) return;
+    try {
+      ws.current = new WebSocket(`${WS_URL}/${conversationId}`);
+      
+      ws.current.onopen = () => {
+        setIsConnected(true);
+        console.log('WS Connected');
+      };
+      
+      ws.current.onclose = () => {
+        setIsConnected(false);
+        console.log('WS Disconnected, retrying...');
+        reconnectTimeout.current = setTimeout(connect, 3000);
+      };
+      
+      ws.current.onmessage = (event) => {
+        try {
+          const data = JSON.parse(event.data);
+          setLastMessage(data);
+        } catch (e) {
+          console.error('Failed to parse WS message', e);
+        }
+      };
+      
+      ws.current.onerror = (err) => {
+        console.error('WS Error:', err);
+        ws.current?.close();
+      };
+    } catch (e) {
+      console.error('WS Connection failed', e);
+    }
+  }, [conversationId]);
+
+  useEffect(() => {
+    connect();
+    return () => {
+      clearTimeout(reconnectTimeout.current);
+      if (ws.current) {
+        ws.current.close();
+      }
+    };
+  }, [connect]);
+
+  const sendMessage = useCallback((msg: WebSocketMessage) => {
+    if (ws.current && ws.current.readyState === WebSocket.OPEN) {
+      ws.current.send(JSON.stringify(msg));
+    }
+  }, []);
+  
+  const subscribe = useCallback((channel: string) => {
+    sendMessage({ type: 'subscribe', payload: { channel } });
+  }, [sendMessage]);
+
+  return { isConnected, sendMessage, subscribe, lastMessage };
+}
+
+
+
+================================================
+FILE: frontend/src/hooks/useWebSocket.ts:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: sandbox/Dockerfile
+================================================
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Install dependencies
+RUN apt-get update && apt-get install -y \
+    curl \
+    wget \
+    git \
+    python3 \
+    python3-pip \
+    python3-venv \
+    nodejs \
+    npm \
+    chromium-browser \
+    xvfb \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Playwright and browsers globally
+ENV PLAYWRIGHT_BROWSERS_PATH=/usr/lib/playwright
+RUN npm install -g playwright && \
+    npx playwright install --with-deps chromium
+
+# Create non-root user 'bot'
+RUN useradd -m -s /bin/bash bot
+
+# Set up working directory
+WORKDIR /workspace
+RUN mkdir -p /workspace/data /workspace/downloads && \
+    chown -R bot:bot /workspace
+
+# Switch to bot user
+USER bot
+
+# Set entrypoint to keep container alive
+CMD ["sleep", "infinity"]
+
+
+
+================================================
+FILE: sandbox/Dockerfile:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
+
+================================================
+FILE: .devcontainer/devcontainer.json
+================================================
+{
+  "name": "Open GrokBot",
+  "dockerComposeFile": "../docker-compose.yml",
+  "service": "backend",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "shutdownAction": "stopCompose",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "forwardPorts": [3000, 8000, 5432, 6379],
+  "postCreateCommand": "pip install -e ./backend",
+  "remoteUser": "root",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "ms-python.vscode-pylance", "ms-azuretools.vscode-docker"]
+    }
+  }
+}
+
+
+
+================================================
+FILE: .devcontainer/devcontainer.json:Zone.Identifier
+================================================
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=\\wsl.localhost\Ubuntu\home\nxt51\dev\open-grokbot-job-scout.zip 
+
