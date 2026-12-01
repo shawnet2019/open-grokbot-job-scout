@@ -1,6 +1,6 @@
 from typing import List, Optional
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -15,7 +15,10 @@ router = APIRouter()
 async def list_jobs(
     source: Optional[str] = None,
     remote: Optional[bool] = None,
-    skill: Optional[str] = Query(default=None, description="Case-insensitive search in title, company, description, and requirements"),
+    skill: Optional[str] = Query(
+        default=None,
+        description="Case-insensitive search in title, company, description, and requirements",
+    ),
     limit: int = Query(default=50, ge=1, le=200),
     db: AsyncSession = Depends(get_db),
 ):
@@ -36,4 +39,7 @@ async def list_jobs(
 @router.get("/{job_id}", response_model=JobResponse)
 async def get_job(job_id: str, db: AsyncSession = Depends(get_db)):
     result = await db.execute(select(Job).where(Job.id == job_id))
-    return result.scalar_one()
+    job = result.scalar_one_or_none()
+    if job is None:
+        raise HTTPException(status_code=404, detail="Job not found")
+    return job

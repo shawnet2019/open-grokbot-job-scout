@@ -10,6 +10,7 @@ from app.services.sandbox import SandboxManager
 
 router = APIRouter()
 
+
 @router.post("", response_model=BotResponse)
 async def create_bot(bot: BotCreate, db: AsyncSession = Depends(get_db)):
     db_bot = Bot(**bot.model_dump())
@@ -18,21 +19,24 @@ async def create_bot(bot: BotCreate, db: AsyncSession = Depends(get_db)):
     await db.refresh(db_bot)
     return db_bot
 
+
 @router.get("", response_model=List[BotResponse])
 async def list_bots(db: AsyncSession = Depends(get_db)):
     result = await db.execute(select(Bot))
     return result.scalars().all()
 
+
 @router.get("/{bot_id}", response_model=BotResponse)
 async def get_bot(bot_id: UUID, db: AsyncSession = Depends(get_db)):
-    bot = await db.get(Bot, bot_id)
+    bot = await db.get(Bot, str(bot_id))
     if not bot:
         raise HTTPException(status_code=404, detail="Bot not found")
     return bot
 
+
 @router.put("/{bot_id}", response_model=BotResponse)
 async def update_bot(bot_id: UUID, bot_update: BotUpdate, db: AsyncSession = Depends(get_db)):
-    bot = await db.get(Bot, bot_id)
+    bot = await db.get(Bot, str(bot_id))
     if not bot:
         raise HTTPException(status_code=404, detail="Bot not found")
     for key, value in bot_update.model_dump(exclude_unset=True).items():
@@ -41,17 +45,19 @@ async def update_bot(bot_id: UUID, bot_update: BotUpdate, db: AsyncSession = Dep
     await db.refresh(bot)
     return bot
 
+
 @router.delete("/{bot_id}")
 async def delete_bot(bot_id: UUID, db: AsyncSession = Depends(get_db)):
-    bot = await db.get(Bot, bot_id)
+    bot = await db.get(Bot, str(bot_id))
     if bot:
         await db.delete(bot)
         await db.commit()
     return {"status": "deleted"}
 
+
 @router.post("/{bot_id}/start")
 async def start_bot(bot_id: UUID, db: AsyncSession = Depends(get_db)):
-    bot = await db.get(Bot, bot_id)
+    bot = await db.get(Bot, str(bot_id))
     if not bot:
         raise HTTPException(status_code=404, detail="Bot not found")
     container_id = SandboxManager.create_sandbox(str(bot.id))
@@ -60,9 +66,10 @@ async def start_bot(bot_id: UUID, db: AsyncSession = Depends(get_db)):
     await db.commit()
     return {"status": "started", "container_id": container_id}
 
+
 @router.post("/{bot_id}/stop")
 async def stop_bot(bot_id: UUID, db: AsyncSession = Depends(get_db)):
-    bot = await db.get(Bot, bot_id)
+    bot = await db.get(Bot, str(bot_id))
     if not bot:
         raise HTTPException(status_code=404, detail="Bot not found")
     SandboxManager.stop_sandbox(str(bot.id))

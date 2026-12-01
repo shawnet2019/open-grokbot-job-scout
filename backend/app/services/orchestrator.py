@@ -74,7 +74,7 @@ class AgentOrchestrator:
                 sender_bot_id=sender_bot_id,
                 content=user_message_content,
                 message_type="text",
-                created_at=datetime.now(timezone.utc),
+                created_at=datetime.now(timezone.utc).replace(tzinfo=None),
             )
             db.add(incoming_msg)
             await db.commit()
@@ -387,7 +387,7 @@ class AgentOrchestrator:
             content=content,
             message_type=message_type,
             metadata_json=metadata,
-            created_at=datetime.now(timezone.utc),
+            created_at=datetime.now(timezone.utc).replace(tzinfo=None),
         )
         db.add(msg)
         await db.commit()

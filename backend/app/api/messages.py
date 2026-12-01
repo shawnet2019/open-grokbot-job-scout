@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 from typing import List
@@ -10,20 +10,20 @@ import asyncio
 
 router = APIRouter()
 
+
 @router.post("/{id}/messages")
 async def send_message(id: UUID, msg: MessageCreate, db: AsyncSession = Depends(get_db)):
     from app.services.orchestrator import AgentOrchestrator
-    # Trigger orchestrator in background
     orchestrator = AgentOrchestrator()
     asyncio.create_task(orchestrator.process_message(str(id), msg.content))
-    
     return {"status": "processing"}
+
 
 @router.get("/{id}/messages", response_model=List[MessageResponse])
 async def list_messages(id: UUID, limit: int = 50, offset: int = 0, db: AsyncSession = Depends(get_db)):
     result = await db.execute(
         select(Message)
-        .filter(Message.conversation_id == id)
+        .filter(Message.conversation_id == str(id))
         .order_by(Message.created_at.desc())
         .offset(offset)
         .limit(limit)
